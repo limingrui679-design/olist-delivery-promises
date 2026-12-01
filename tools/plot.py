@@ -18,7 +18,7 @@ def main():
             g.promise_days,
             g.on_time_pct,
             marker="D" if label == "historical" else "o",
-            label=label.replace("_", " "),
+            label="quantile forest" if label == "quantile_tree" else label.replace("_", " "),
             linewidth=1.7,
         )
     ax.axhline(90, color="#526779", linestyle="--", linewidth=0.8)
