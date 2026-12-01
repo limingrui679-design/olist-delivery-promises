@@ -4,7 +4,7 @@ from dataclasses import dataclass
 
 import numpy as np
 import pandas as pd
-from sklearn.ensemble import HistGradientBoostingRegressor
+from sklearn.tree import ExtraTreeRegressor
 
 QUANTILES = (0.80, 0.85, 0.90, 0.95, 0.975)
 
@@ -76,32 +76,51 @@ class RoutePolicy:
 
 
 def tree_predictions(train, batch):
-    """Independent quantile learning reference with order-time states and calendar terms."""
-    origin = {s: i for i, s in enumerate(sorted(train.origin.unique()))}
-    dest = {s: i for i, s in enumerate(sorted(train.destination.unique()))}
+    """Estimate conditional duration CDFs using independent structure and leaf samples."""
+    labels = train.transit.to_numpy(dtype=int)
+    size = int(labels.max()) + 1
+    order = np.random.default_rng(915).permutation(len(train))
+    folds = np.array_split(order, 2)
+    total = np.zeros((len(batch), size), dtype=float)
+    for fold, structure in enumerate(folds):
+        estimation = folds[1 - fold]
+        grow = train.iloc[structure]
+        medians = {
+            key: grow.groupby(key).transit.median() for key in ("origin", "destination")
+        }
+        fallback = float(grow.transit.median())
 
-    def features(df):
-        return np.column_stack(
-            (
-                df.origin.map(origin),
-                df.destination.map(dest),
-                df.purchase.dt.dayofweek,
-                df.purchase.dt.month,
+        def features(frame, medians, fallback):
+            return np.column_stack(
+                (
+                    frame.origin.map(medians["origin"]).fillna(fallback),
+                    frame.destination.map(medians["destination"]).fillna(fallback),
+                    frame.purchase.dt.dayofweek,
+                    frame.purchase.dt.month,
+                )
             )
-        )
 
-    a, b = features(train), features(batch)
-    cols = []
-    for q in QUANTILES:
-        model = HistGradientBoostingRegressor(
-            loss="quantile",
-            quantile=q,
-            categorical_features=[True, True, False, False],
-            min_samples_leaf=100,
-            max_leaf_nodes=12,
-            max_iter=65,
-            random_state=915,
+        a, e, b = [
+            features(frame, medians, fallback)
+            for frame in (grow, train.iloc[estimation], batch)
+        ]
+        national = np.bincount(labels[estimation], minlength=size).cumsum() / len(
+            estimation
         )
-        model.fit(a, train.transit)
-        cols.append(np.maximum(0, np.ceil(np.round(model.predict(b), 7))).astype(int))
-    return np.maximum.accumulate(np.column_stack(cols), axis=1)
+        for seed in range(8):
+            tree = ExtraTreeRegressor(
+                max_features=1,
+                max_depth=10,
+                min_samples_leaf=75,
+                random_state=915 + 8 * fold + seed,
+            )
+            tree.fit(a, labels[structure])
+            leaves = tree.apply(e)
+            histogram = np.zeros((tree.tree_.node_count, size), dtype=int)
+            np.add.at(histogram, (leaves, labels[estimation]), 1)
+            cdf = (histogram.cumsum(axis=1) + 15 * national) / (
+                histogram.sum(axis=1)[:, None] + 15
+            )
+            total += cdf[tree.apply(b)]
+    distribution = np.round(total / 16, 12)
+    return np.column_stack([(distribution < q).sum(axis=1) for q in QUANTILES])

@@ -1,6 +1,6 @@
 # Olist Delivery Promises
 
-What should a marketplace promise at checkout when delivery reliability differs by route? This retrospective study compares Brazil-wide, destination and seller-to-buyer route commitments against Olist's recorded promises and an independent boosted quantile model.
+What should a marketplace promise at checkout when delivery reliability differs by route? This retrospective study compares Brazil-wide, destination and seller-to-buyer route commitments against Olist's recorded promises and an independent conditional quantile forest.
 
 [Management decision](DECISION.md) · [Held-out policy table](results/policies.csv) · [Regional results](results/selected_states.csv) · [Protocol](PROTOCOL.md) · [Data and licence](data/README.md)
 
