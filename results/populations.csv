@@ -1,0 +1,4 @@
+period,orders,eligible_signed,cancelled,unavailable,other_without_eligible_receipt,original_promise_missing,new_route_orders
+validation,21208,16782,133,95,4198,0,230
+test,19979,19643,57,25,254,0,154
+replication,12804,12507,125,25,147,0,165

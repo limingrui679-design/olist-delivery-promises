@@ -1,0 +1,8 @@
+{
+  "method": "route",
+  "quantile": 0.975,
+  "validation_shortfall_pp": 0.0,
+  "selection_period": "validation",
+  "national_target": 90,
+  "state_target": 85
+}

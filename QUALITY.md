@@ -1,0 +1,5 @@
+# Verified evidence
+
+The source digest and order cardinality are checked before analysis. The clean extract retains multi-state baskets and absent origins. An independent implementation recovers the historical baseline directly from the two dates and checks every national commitment against a discrete empirical quantile. Destination counts sum to the national counts. Time-cutoff tests reject future labels and immature training purchases. Unit tests also cover sparse-route fallbacks, nested quantiles, selection under a regional floor, and missing-outcome denominators.
+
+The study evaluates 21 rules in each of three periods. Selections are made on the development period and carried forward to two chronological cohorts. A separate maturity sensitivity, service-target sensitivity, cancellation-aware rates, and 2,000 paired weekly cluster resamples make the decision traceable. Both reference and tree models refit from the pinned order extract in the reproduction job. [Run the checks](Makefile) · [Registered protocol](PROTOCOL.md)

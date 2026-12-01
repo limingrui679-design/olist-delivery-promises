@@ -1,0 +1,5 @@
+# Source, dates and reuse
+
+Olist shared anonymised purchases on Brazilian marketplaces. The source contains actual purchase dates, promised dates, delivery dates and administrative status. The public extract retains only dates, state-level origin and destination and status. Multi-origin baskets use MULTI and undocumented origins use UNKNOWN. These origin fields use transaction line items and assume the seller states associated with the purchase were available at checkout. The source lacks a historical log of post-purchase seller edits. [Olist original data](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce)
+
+Olist owns the source. This order-level extract and data-derived results are adapted from version 2 under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The code is MIT licensed. The archive's SHA-256, URL and byte count are in [source.json](source.json). To rebuild the extract, run `python -m tools.prepare --fetch`. Dates are local calendar dates as recorded. A delivery on the promised date is on time.
