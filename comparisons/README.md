@@ -17,3 +17,11 @@ The forest legend now identifies the conditional quantile forest used in the hel
 Install the reference environment with `python -m pip install -r comparisons/requirements.txt`. From the repository root, run `python -m comparisons.check`. The command recomputes every row of the public comparison.
 
 [Upstream project](https://github.com/scikit-learn/scikit-learn) · [Upstream source snapshot inspected](https://github.com/scikit-learn/scikit-learn/tree/9fc8a9773da00e68b58521dd209c7feb32eaddd6)
+
+### Could unverified receipt dates reverse the result?
+
+Rebuild the [published results](receipt-bounds.csv) from the repository root.
+
+```sh
+python -m comparisons.receipt_bounds
+```
