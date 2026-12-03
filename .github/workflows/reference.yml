@@ -13,3 +13,8 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install -r comparisons/requirements.txt
       - run: python -m comparisons.check
+      - name: Bound checkout-promise gains on the same orders with missing receipts
+        run: |
+          python -m unittest tests.test_receipt_bounds
+          python -m comparisons.receipt_bounds > "$RUNNER_TEMP/comparison.csv"
+          diff -u comparisons/receipt-bounds.csv "$RUNNER_TEMP/comparison.csv"

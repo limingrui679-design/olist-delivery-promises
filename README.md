@@ -10,6 +10,12 @@ What should a marketplace promise at checkout when delivery reliability differs 
 
 The archive contains **99,441 orders**. A frozen comparison used **19,979** April–June orders, including **19,643** with a usable signed delivery. The route rule selected before April covered **98.79%** of those deliveries on time, against **95.83%** under the recorded promise. Average quoted time across all orders rose from **25.29 to 31.62 days**. A lower service target selected a 95th-percentile route rule that gave **97.55%** on time with a **25.89-day** average promise in the same holdout. [Selection](results/selection.json) · [Target sensitivity](results/target_sensitivity.csv)
 
+### Could unverified receipt dates reverse the result?
+
+Each order is evaluated against both its historical promise and its proposed route deadline. A longer deadline can only improve that order’s on-time indicator, a shorter one can only reduce it, and equal deadlines always agree. This yields attainable lower and upper bounds across all comparable orders when the signed delivery date is missing or unverified.
+
+For the 95th-percentile route policy, the gain over the historical promise was bounded at +1.17 to +2.78 percentage points on 19,979 April–June orders and +3.29 to +5.57 points on 12,804 July–August orders. The result concerns whether the same delivery met its quoted date. The replay holds delivery behaviour fixed when changing the promise. [Five policies, two holdouts](comparisons/receipt-bounds.csv) · [Paired bounds and inputs](comparisons/receipt_bounds.py)
+
 ### Reproduce the decision
 
 ```sh
