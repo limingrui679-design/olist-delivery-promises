@@ -25,3 +25,5 @@ Rebuild the [published results](receipt-bounds.csv) from the repository root.
 ```sh
 python -m comparisons.receipt_bounds
 ```
+
+Counting canceled and unavailable orders as failures under both quotes gives a second retrospective sensitivity analysis. The 82 terminal orders in April–June and 150 in July–August stay in the denominator. With the frozen 97.5th-percentile route rule, the feasible changes in on-time rate narrow to +2.77 to +4.03 percentage points and +4.17 to +5.31 points, respectively. Both analyses hold fulfillment and recorded status fixed across quotes. [Terminal-status sensitivity](terminal-status-bounds.csv). Rebuild with `python -m comparisons.receipt_bounds --terminal-failures`.
