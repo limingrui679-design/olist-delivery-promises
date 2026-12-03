@@ -18,3 +18,7 @@ jobs:
           python -m unittest tests.test_receipt_bounds
           python -m comparisons.receipt_bounds > "$RUNNER_TEMP/comparison.csv"
           diff -u comparisons/receipt-bounds.csv "$RUNNER_TEMP/comparison.csv"
+      - name: Verify sensitivity to recorded terminal order status
+        run: |
+          python -m comparisons.receipt_bounds --terminal-failures > "$RUNNER_TEMP/terminal.csv"
+          diff -u comparisons/terminal-status-bounds.csv "$RUNNER_TEMP/terminal.csv"
