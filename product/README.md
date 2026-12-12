@@ -1,0 +1,80 @@
+# Olist Delivery Promises · Interactive edition
+
+[Purchase desk](https://retail-replenishment.limingrui2.chatgpt.site/#buy)  ·  [Cost ledger](https://retail-replenishment.limingrui2.chatgpt.site/#book)  ·  [Delivery promises](https://retail-replenishment.limingrui2.chatgpt.site/#deliver)
+
+Choose a delivery allowance before revealing the receipts. Inspect which orders switch from late to on time.
+
+[![Delivery promises · desktop screenshot](screens/desktop.png)](https://retail-replenishment.limingrui2.chatgpt.site/#deliver)
+
+## Try it
+
+Reveal the default July–August cohort of 12,804 Brazilian orders. Observed on-time rates rise from 95.19% to 97.09% with an average extension of 1.71 days. Inspect the 269 gains and 32 losses, then filter by destination and examine the missing-receipt bounds.
+
+UK weekly sales and the Brazilian order panel describe separate populations. Purchase costs use assumed rules. A revised delivery promise reclassifies existing receipts while the observed delivery dates stay fixed.
+
+<details>
+<summary>Mobile view</summary>
+
+<a href="https://retail-replenishment.limingrui2.chatgpt.site/#deliver"><img src="screens/mobile.png" alt="Delivery promises on a phone" width="315"></a>
+
+</details>
+
+## Architecture
+
+```mermaid
+flowchart TD
+  A["Olist route and receipt records"] --> B["Fit route quantiles before April 2018"]
+  B --> C["Constrain the allowed extension"]
+  C --> D["Inspect date changes and bounds"]
+  D --> E["Save locally, compare runs or export JSON"]
+```
+
+| Component | Responsibility |
+| --- | --- |
+| [Release manifest](release.json) | Maps each experiment to its research revision and records SHA-256 for every publicly served file. |
+| [Engine](public/engine.js) | Runs the calculations used in the experiment. |
+| [Screen logic](public/app.js) | Maps input and scenario selections to the results shown on screen. |
+| [Browser controls](public/studio.js) | Handles navigation, reset, local run history, comparisons, source links and export. |
+| [Interaction tests](exercise.cjs) | Exercises this product’s controls and checks exported values. |
+
+Open the [entry view](https://retail-replenishment.limingrui2.chatgpt.site/#deliver) and change one setting. Use **Save** to keep a run in this browser, then **Compare** to inspect a second configuration. **Export report** downloads settings, results and research revisions. The header’s **GitHub** link follows the active experiment.
+
+The shared site keeps the UK purchasing ledger separate from the Brazilian promise experiment. Each tab loads its own cohort and units. The [companion repository](https://github.com/limingrui679-design/retail-replenishment-lab/tree/main/product) carries the same runnable files. Its [direct link](https://retail-replenishment.limingrui2.chatgpt.site/#buy) opens the other experiment. Compare `release.json` across both repositories when updating this site.
+
+## Verification
+
+The inventory replay checks 576 reference rows, purchase caps, stock conservation and invalid edits. The delivery replay checks 28 combinations of quantiles, date allowances and cohorts.
+
+[Algorithm checks](test.mjs) · [Browser checks](browser.cjs) · [GitHub Actions](https://github.com/limingrui679-design/olist-delivery-promises/actions/workflows/product.yml)
+
+From the repository root, start the app with the Python standard library. Serve the public directory only.
+
+```sh
+python3 -m http.server 8080 --bind 127.0.0.1 --directory product/public
+```
+
+Open [the local experiment](http://127.0.0.1:8080/#deliver). The static site runs without an application server. For verification use Node.js 22 or later and Chrome in a separate terminal.
+
+```sh
+cd product
+npm test
+npm ci --ignore-scripts --no-audit --no-fund
+npm run test:browser
+```
+
+`npm test` works offline with the checked-in references. Browser tests launch a temporary loopback server, check five widths from 320 to 1,440 pixels and open each tab in a fresh 414-pixel context. They exercise exports, saved runs and repository links. The [workflow](../.github/workflows/product.yml) runs on pull requests and pushes to `main`. Run `npm run verify:live` after deployment to repeat the browser checks and compare every published file with this snapshot.
+
+## Rebuild the research inputs
+
+The full release is already in [public/](public/). To regenerate research data, run `python3 restore.py` from this directory in a clean working copy. It checks out the revisions below into the ignored `.inputs/` directory, using the local Git object store when possible. Additional repositories or missing revisions require access to GitHub.
+
+- [retail-replenishment-lab at `29a1e89a`](https://github.com/limingrui679-design/retail-replenishment-lab/tree/29a1e89ae2bf8b5ec4c643a47e7c3959e22806a7)
+- [olist-delivery-promises at `ac132b9e`](https://github.com/limingrui679-design/olist-delivery-promises/tree/ac132b9e428b0210f3740835aa25f5c8bc16f2bc)
+
+Use Python 3.12 with NumPy, pandas, SciPy and scikit-learn as pinned in the Olist research requirements. Run `python3 -B build.py` to regenerate the cohort, delivery panel and audit tables.
+
+Review any regenerated data and reference changes before running `npm run record`. Rerun both local checks before publishing the contents of `public/`. The checksum file identifies the release under test. Updating it does not publish a site.
+
+## Data credits
+
+Daqing Chen’s [Online Retail](https://doi.org/10.24432/C5BW33) supplies the sales records, grouped here into weekly product counts under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Olist’s [Brazilian E-Commerce dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) version 2 supplies purchase, promise and receipt data. The adapted Brazilian route panel and derived results retain [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).

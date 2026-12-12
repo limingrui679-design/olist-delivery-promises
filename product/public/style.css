@@ -1,0 +1,204 @@
+:root {
+  --head: #112e36;
+  --nav: #f5fffd;
+  --bg: #f0f4f3;
+  --ink: #142f36;
+  --accent: #006653;
+  --radius: 8px;
+  --line: #d6e0df;
+  --max: 1410px;
+}
+.deskintro {
+  margin-bottom: 1.4rem;
+}
+.deskintro .intro {
+  margin-bottom: 0;
+}
+.rack {
+  padding: 1.45rem 1.8rem;
+  background: linear-gradient(114deg, #123c42, #0b3038 72%);
+  border-radius: 10px;
+  color: white;
+}
+.rackhead,
+.stock {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.rack small {
+  color: #b9d5d6;
+}
+.rack h2 {
+  color: #b0ffdb;
+  font-size: 2rem;
+}
+.rackhead strong {
+  font-size: 1rem;
+}
+.meter {
+  display: grid;
+  grid-template-columns: repeat(48, 1fr);
+  gap: 4px;
+  margin: 1rem 0;
+}
+.meter i {
+  height: 25px;
+  background: #436268;
+  transform: skewX(-7deg);
+}
+.meter .full {
+  background: #7edbbc;
+}
+.stock {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+.stock b {
+  display: block;
+  font-size: 1.6rem;
+  letter-spacing: -0.04em;
+}
+.workspace {
+  display: grid;
+  grid-template-columns: 1fr 1.55fr 1.06fr;
+  gap: 1.2rem;
+  align-items: start;
+}
+.short {
+  max-height: 400px;
+}
+.listing td {
+  padding-block: 0.25rem;
+}
+.listing td button {
+  border: none;
+  color: var(--accent);
+  font-family: var(--mono);
+  background: transparent;
+}
+.listing tr.on button {
+  background: #006653;
+  color: #fff;
+}
+.listing td:last-child {
+  font-weight: 700;
+}
+.item h2 {
+  margin-top: 0.4rem;
+}
+.listing input {
+  flex: 1;
+}
+.filters h3 {
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+.item .stats {
+  grid-template-columns: 1fr 1fr;
+}
+.item .stats b {
+  font-size: 1.45rem;
+}
+.filters {
+  gap: 1.25rem;
+}
+.item figure svg {
+  display: block;
+}
+.panel h2 {
+  font-size: 1.38rem;
+}
+.item .chart text {
+  font-size: 14px;
+}
+.item form {
+  border-top: 1px solid var(--line);
+  padding-top: 1rem;
+}
+@media (max-width: 1060px) {
+  .workspace {
+    grid-template-columns: 1.2fr 1fr;
+  }
+  .filters {
+    grid-column: 1/-1;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.7rem;
+  }
+  .filters h2,
+  .filters h3,
+  .filters small {
+    grid-column: 1/-1;
+  }
+  .seg button {
+    padding: 0.45rem 0.3rem;
+  }
+}
+@media (max-width: 735px) {
+  .rack {
+    padding: 1rem;
+  }
+  .stock {
+    grid-template-columns: 1fr 1fr;
+  }
+  .meter {
+    gap: 2px;
+  }
+  .rackhead strong {
+    font-size: 0.875rem;
+  }
+  .rack h2 {
+    font-size: 1.4rem;
+  }
+  .workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .filters {
+    grid-template-columns: 1fr 1fr;
+  }
+  .filters > .label:first-of-type,
+  .filters > label:first-of-type {
+    grid-column: 1/-1;
+  }
+  .filters .seg button {
+    font-size: 0.875rem;
+    min-height: 36px;
+  }
+  .listing td,
+  .listing th {
+    padding-inline: 0.3rem;
+  }
+  .item {
+    order: 1;
+  }
+  .listing {
+    order: 2;
+  }
+  .item figure {
+    max-width: 385px;
+  }
+  .deskintro .actions {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    width: 100%;
+  }
+  .deskintro .actions button {
+    padding: 0.52rem 0.26rem;
+  }
+  .listing td button {
+    padding: 0.3rem 0.4rem;
+  }
+}
+.rack + .note {
+  margin-top: 1rem;
+}
+.deskintro .eyebrow {
+  letter-spacing: 0.038em;
+}
+.item .stats small {
+  font-size: 0.88rem;
+}
+.rack + .workspace {
+  margin-top: 1.3rem;
+}

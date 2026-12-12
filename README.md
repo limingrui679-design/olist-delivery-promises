@@ -1,5 +1,18 @@
 # Olist Delivery Promises
 
+**[Live Demo · Delivery promises](https://retail-replenishment.limingrui2.chatgpt.site/#deliver)**  ·  [Source](product/public/)  ·  [Architecture & walkthrough](product/README.md)  ·  [Test runs](https://github.com/limingrui679-design/olist-delivery-promises/actions/workflows/product.yml)
+
+Choose a delivery allowance before revealing the receipts. Inspect which orders switch from late to on time.
+
+<details>
+<summary>Preview on desktop and mobile</summary>
+
+[![Olist Delivery Promises · Delivery promises on desktop](product/screens/desktop.png)](https://retail-replenishment.limingrui2.chatgpt.site/#deliver)
+
+[Mobile view](product/screens/mobile.png) · [Reproduce these results](product/README.md#verification)
+
+</details>
+
 How much reliability can a marketplace gain if it promises each customer at most three extra days? Compare historical checkout dates with a route-specific delivery model on **32,783 Brazilian orders** across two evaluation periods. [Explore quote caps →](https://limingrui679-design.github.io/olist-delivery-promises/)
 
 [![Paired bounds for the change in on-time coverage as the maximum per-order quote extension rises, across April–June and July–August.](comparisons/quote-cap.png)](https://limingrui679-design.github.io/olist-delivery-promises/)
