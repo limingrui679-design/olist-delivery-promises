@@ -1,10 +1,105 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Inspect delivery date promises on Brazilian marketplace orders."><title>Checkout promises · Olist</title><link rel="stylesheet" href="style.css"></head><body>
-<header><b>OLIST <span>/ Delivery promises</span></b><nav><a href="limits/">Policy comparisons</a><a href="https://github.com/limingrui679-design/olist-delivery-promises">GitHub ↗</a></nav></header>
-<main><section class="hero"><div><p class="eyebrow">Brazilian marketplace · 2018</p><h1>How long should a customer wait?</h1><p class="deck">Put a ceiling on how many days a route model can add to a checkout promise. Explore the cost of a shorter quote in two periods of recorded deliveries.</p></div>
-<div class="ticket"><span class="eyebrow">Mean checkout promise</span><strong id="quote">—</strong><span>days quoted per order</span><hr><b id="change">Loading results…</b></div></section>
-<section aria-labelledby="curvetitle"><div class="top"><h2 id="curvetitle">Reliability under a quote cap</h2><div class="fields"><label>Purchase dates<select id="period"><option value="test">April–June</option><option value="replication">July–August</option></select></label><label>Route quantile<select id="q"><option value="0.95">95th</option><option value="0.975">97.5th</option></select></label></div></div>
-<p class="expl">Select a maximum extension. Each line spans the lowest and highest possible change in on-time delivery, allowing all feasible outcomes for unverified receipts.</p>
-<div id="ranges" role="group" aria-label="Maximum extension and paired on-time bounds"></div><p class="unit">Change from the historical promise, in percentage points. The dotted line marks zero.</p></section>
-<section class="numbers" aria-live="polite"><div><span>Orders in period</span><strong id="orders">—</strong></div><div><span>Quotes limited by cap</span><strong id="limited">—</strong></div><div><span>Verified on-time rate</span><strong id="rate">—</strong></div></section>
-<details><summary>Inspect matched outcomes</summary><p id="detail"></p></details>
-<footer><p>Historical deliveries are held fixed. Bounds reflect missing receipt dates. The model was fitted using only deliveries known by 1 April 2018.</p><nav><a href="quote-budget.csv">Download results ↓</a><a href="https://github.com/limingrui679-design/olist-delivery-promises/blob/main/PROTOCOL.md">Study design ↗</a></nav></footer><p id="status" role="status"></p></main><script src="app.js" defer></script></body></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Inspect delivery date promises on Brazilian marketplace orders."
+    />
+    <title>Checkout promises · Olist</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <b>OLIST <span>/ Delivery promises</span></b>
+      <nav>
+        <a href="limits/">Policy comparisons</a
+        ><a
+          href="https://github.com/limingrui679-design/olist-delivery-promises"
+          >GitHub ↗</a
+        >
+      </nav>
+    </header>
+    <main>
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Brazilian marketplace · 2018</p>
+          <h1>How long should a customer wait?</h1>
+          <p class="deck">
+            Put a ceiling on how many days a route model can add to a checkout
+            promise. Explore the cost of a shorter quote in two periods of
+            recorded deliveries.
+          </p>
+        </div>
+        <div class="ticket">
+          <span class="eyebrow">Mean checkout promise</span
+          ><strong id="quote">—</strong><span>days quoted per order</span>
+          <hr />
+          <b id="change">Loading results…</b>
+        </div>
+      </section>
+      <section aria-labelledby="curvetitle">
+        <div class="top">
+          <h2 id="curvetitle">Reliability under a quote cap</h2>
+          <div class="fields">
+            <label
+              >Purchase dates<select id="period">
+                <option value="test">April–June</option>
+                <option value="replication">July–August</option>
+              </select></label
+            ><label
+              >Route quantile<select id="q">
+                <option value="0.95">95th</option>
+                <option value="0.975">97.5th</option>
+              </select></label
+            >
+          </div>
+        </div>
+        <p class="expl">
+          Select a maximum extension. Each line spans the lowest and highest
+          possible change in on-time delivery, allowing all feasible outcomes
+          for unverified receipts.
+        </p>
+        <div
+          id="ranges"
+          role="group"
+          aria-label="Maximum extension and paired on-time bounds"
+        ></div>
+        <p class="unit">
+          Change from the historical promise, in percentage points. The dotted
+          line marks zero.
+        </p>
+      </section>
+      <section class="numbers" aria-live="polite">
+        <div><span>Orders in period</span><strong id="orders">—</strong></div>
+        <div>
+          <span>Quotes limited by cap</span><strong id="limited">—</strong>
+        </div>
+        <div>
+          <span>Verified on-time rate</span><strong id="rate">—</strong>
+        </div>
+      </section>
+      <details>
+        <summary>Inspect matched outcomes</summary>
+        <p id="detail"></p>
+      </details>
+      <footer>
+        <p>
+          Historical deliveries are held fixed. Bounds reflect missing receipt
+          dates. The model was fitted using only deliveries known by 1 April
+          2018.
+        </p>
+        <nav>
+          <a href="quote-budget.csv">Download results ↓</a
+          ><a
+            href="https://github.com/limingrui679-design/olist-delivery-promises/blob/main/PROTOCOL.md"
+            >Study design ↗</a
+          >
+        </nav>
+      </footer>
+      <p id="status" role="status"></p>
+    </main>
+    <script src="app.js" defer></script>
+  </body>
+</html>
