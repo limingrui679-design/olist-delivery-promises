@@ -9,3 +9,7 @@ Compare the original promise, a national commitment, destination commitments and
 ### Reference implementation amendment
 
 Before tagging a release, repeat execution on x86 Linux and Apple silicon exposed small aggregate differences in the histogram-boosted reference across implementations. Both runs gave identical recorded, national, regional and route results. The released independent reference fits 16 randomised trees with separate samples for structure and leaf outcomes in two folds. It estimates discrete delivery-day distributions from integer event counts. The service targets, information cutoffs and selection rule remain those registered above.
+
+## Limiting quote extensions per customer
+
+Apply a maximum extension to each historical checkout commitment. Cap the frozen route model's quote at the recorded quote plus 0, 1, 2, 3, 5 or 7 days, and retain the uncapped route policy. Shorter model quotes are allowed. Keep the two previously reported route quantiles, 0.95 and 0.975, and both frozen periods. Record the mean signed quote change, mean extra days on longer quotes per order, fraction binding, known gains and losses, verified on-time rates, and sharp paired bounds on on-time change for orders without verified receipts. Bounds describe missing outcomes; they do not measure sampling uncertainty. All decisions preserve the historical purchase and delivery behaviour.
