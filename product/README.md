@@ -78,3 +78,11 @@ Review any regenerated data and reference changes before running `npm run record
 ## Data credits
 
 Daqing Chen’s [Online Retail](https://doi.org/10.24432/C5BW33) supplies the sales records, grouped here into weekly product counts under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Olist’s [Brazilian E-Commerce dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) version 2 supplies purchase, promise and receipt data. The adapted Brazilian route panel and derived results retain [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+
+## How to compare runs
+
+Save a baseline in the relevant view, change one input and open **Compare**. Each saved column shows current minus saved for eligible measurements. Percentages use percentage points. A change in the comparison scope suppresses the arithmetic while retaining both observations. The exported JSON includes the reading guide, the relevant input changes and the signed differences.
+
+- **Are the units going to the right items?** Save a draft. Switch the ordering rule and keep the review week and allowance fixed. Check unspent units first, then use the ledger to find shortages that remain despite excess stock elsewhere.
+- **Where did the cost difference come from?** Compare two completed runs over the same number of weeks. Check the cost of holding stock and the penalty for unmet demand separately. Recorded sales serve as the demand proxy.
+- **Did the delivery change or the promise?** Reveal a cohort and save it. Change only the allowed days and reveal again. The same orders arrived on the same dates. The rate changes because the promise moved.

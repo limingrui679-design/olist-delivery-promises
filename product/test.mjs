@@ -1,3 +1,4 @@
+import "./check-comparison.mjs";
 import { inventory, quote } from "./public/engine.js";
 import fs from "node:fs";
 import assert from "node:assert/strict";
