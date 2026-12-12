@@ -9,7 +9,8 @@
     />
     <title>Checkout promises · Olist</title>
     <link rel="stylesheet" href="style.css" />
-  </head>
+  <link rel="stylesheet" href="decision-audit.css" />
+</head>
   <body>
     <header>
       <b>OLIST <span>/ Delivery promises</span></b>
@@ -39,7 +40,9 @@
           <b id="change">Loading results…</b>
         </div>
       </section>
-      <section aria-labelledby="curvetitle">
+      <nav class="audit-jump" aria-label="Choose a question"><a href="#existing-comparison">Compare the scenarios</a><a href="#decision-audit">Explain the shift between periods ↓</a></nav>
+<div id="existing-comparison"></div>
+<section aria-labelledby="curvetitle">
         <div class="top">
           <h2 id="curvetitle">Reliability under a quote cap</h2>
           <div class="fields">
@@ -99,7 +102,22 @@
         </nav>
       </footer>
       <p id="status" role="status"></p>
-    </main>
+    <section id="decision-audit" aria-labelledby="audit-title">
+      <h2 id="audit-title">Why did the quote policy travel differently?</h2>
+      <p>Freeze the April route model at the 95th percentile and cap extensions at three days. Compare its paired change in punctuality against the original quotes in April–June and July–August. The midpoint decomposition separates changes within each destination from changes in the mix of verified receipts. Bounds keep all later orders and allow either delivery outcome for unverified receipts.</p>
+      <div class="audit-filters"><label>Destination state<select data-audit-filter></select></label></div>
+      <h3 data-audit-live aria-live="polite">All destinations</h3>
+      <p data-audit-interpretation></p>
+      <div class="audit-detail"><div><p>percentage points vs historical quotes</p><div data-audit-chart></div></div><dl></dl></div>
+      <nav class="audit-links" aria-label="Evidence for this comparison">
+        <a href="decision-audit.csv">All 28 results (CSV)</a>
+        <a href="https://github.com/limingrui679-design/olist-delivery-promises/blob/main/data/orders.csv.gz">Order and receipt extract</a>
+        <a href="https://github.com/limingrui679-design/olist-delivery-promises/blob/main/comparisons/state_transfer.py">Reproduce the calculation</a>
+      </nav>
+      <script type="application/json">{"default": "All destinations", "bars": ["early_gain_pp|April\u2013June punctuality gain", "late_gain_pp|July\u2013August punctuality gain"], "record": ["early_receipts|Earlier verified receipts", "late_receipts|Later verified receipts", "within_pp|Within-state contribution (pp)", "mix_pp|Mix contribution (pp)", "late_orders|All later orders", "late_all_order_low_pp|All-order gain, lower (pp)", "late_all_order_high_pp|All-order gain, upper (pp)"]}</script>
+    </section>
+</main>
     <script src="app.js" defer></script>
-  </body>
+  <script src="decision-audit.js" defer></script>
+</body>
 </html>

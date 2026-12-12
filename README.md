@@ -17,6 +17,10 @@ With a 95th-percentile route quote and a three-day extension ceiling, the averag
 
 Both periods use an April-frozen model. Each proposed quote is the earlier of the route deadline and the customer's historical quote plus the chosen allowance. Receipt bounds use the fact that lengthening an individual deadline can only move its outcome toward on time. This retrospective replay holds the actual delivery process fixed. [All 28 comparisons](comparisons/quote-budget.csv) · [Bound calculations](comparisons/receipt_bounds.py)
 
+## Why did the quote policy travel differently?
+
+Across 27 destination states, the verified-receipt advantage rose from 0.47345 to 1.89494 percentage points. Changes within states contributed 1.42139 points to that increase; changes in destination weights contributed 0.00010. The later all-order gain lay between 1.53077 and 3.81131 points under unknown receipt outcomes. [Inspect the comparison](https://limingrui679-design.github.io/olist-delivery-promises/#decision-audit) · [Reproduce](comparisons/state_transfer.py)
+
 ## Reproduce and inspect
 
 ```sh
