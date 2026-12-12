@@ -1,0 +1,45 @@
+{
+  "training_orders": 50466,
+  "apr_jun": {
+    "orders": 19979,
+    "verified": 19643,
+    "historical_on_time": 18823,
+    "extra_days": 9165,
+    "optimized_expected_gains": 70.0,
+    "spread_expected_gains": 74.699,
+    "verified_delta": -4.699,
+    "all_order_delta_bounds": [
+      -107.3489,
+      57.4305
+    ],
+    "all_order_delta_pp_bounds": [
+      -0.53731,
+      0.28745
+    ],
+    "all_order_gains_upper": [
+      155.7,
+      248.0263
+    ]
+  },
+  "jul_aug": {
+    "orders": 12804,
+    "verified": 12507,
+    "historical_on_time": 11906,
+    "extra_days": 6388,
+    "optimized_expected_gains": 124.1477,
+    "spread_expected_gains": 70.0108,
+    "verified_delta": 54.1369,
+    "all_order_delta_bounds": [
+      -47.3507,
+      119.5058
+    ],
+    "all_order_delta_pp_bounds": [
+      -0.36981,
+      0.93335
+    ],
+    "all_order_gains_upper": [
+      197.9477,
+      214.1074
+    ]
+  }
+}

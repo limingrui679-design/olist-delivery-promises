@@ -1,0 +1,165 @@
+{
+  "name": "Replenishment Lab",
+  "key": "retail",
+  "ink": "#005b46",
+  "pale": "#e1f2e9",
+  "bg": "#103a37",
+  "accent": "#89ebba",
+  "headline": "More sales or just more stock?",
+  "context": "1,084 SKUs  /  eight reviews",
+  "cap": "Extra units filled by the historical floor",
+  "nav": "Stockouts",
+  "repo": "https://github.com/limingrui679-design/retail-replenishment-lab/tree/main/product/validation",
+  "tag": "UK stock · 1,084 SKUs · 8 reviews",
+  "title": "What do you miss when stock runs out?",
+  "lead": "When empty shelves hide demand, a historical floor adds 10,241 fills but also 17,399 purchases. Require identical purchases and the same correction loses 781 fills.",
+  "source": "UCI Online Retail · UK simulation / Olist Brazil · separate order study, CC BY-NC-SA 4.0",
+  "method": "After a common warm-up each rule sees only its own fulfilled units. For weeks ending empty, the floor restores at least the first 24 weeks’ mean. Eight orders arrive with a two-week lead. In the equal-volume test, each rule allocates its entire allowance.",
+  "scope": "Recorded UK sales proxy demand and the stockouts are simulated. Spending the entire cap changes rationing. The separate Olist check tests how to share extra promised days across Brazilian orders. Moving the promise does not speed up delivery.",
+  "views": [
+    {
+      "id": "shared-cap",
+      "label": "Shared cap",
+      "axis": "Fills under the same purchasing ceiling",
+      "unit": "units filled",
+      "note": "Each rule can buy up to 12,252 units per review and may leave room unused.",
+      "question": "Does the correction earn its extra inventory?",
+      "read": "The higher fill count comes with a larger order. Switch to Equal volume to compare the same two policies when total purchases match.",
+      "rows": [
+        [
+          "Recent sales",
+          83911,
+          null,
+          null,
+          "76,133 units ordered · 13,089 left"
+        ],
+        [
+          "Historical floor",
+          94152,
+          null,
+          null,
+          "93,532 units ordered · 16,503 left"
+        ]
+      ],
+      "goal": 90000,
+      "step": 100,
+      "precision": 0,
+      "direction": "ge"
+    },
+    {
+      "id": "equal-volume",
+      "label": "Equal volume",
+      "axis": "Fills with exactly 98,016 purchases",
+      "unit": "units filled",
+      "note": "Eight reviews use the full 12,252-unit allowance, even when estimated needs fall below it.",
+      "question": "Which policy allocates a fixed order better?",
+      "read": "The recent-sales rule serves more units and holds less inventory at the end. The floor wins only three of nine equal-volume stress cases.",
+      "rows": [
+        [
+          "Recent sales",
+          98334,
+          null,
+          null,
+          "98,016 units ordered · 16,805 left"
+        ],
+        [
+          "Historical floor",
+          97553,
+          null,
+          null,
+          "98,016 units ordered · 17,586 left"
+        ]
+      ],
+      "goal": 98000,
+      "step": 100,
+      "precision": 0,
+      "direction": "ge"
+    },
+    {
+      "id": "stress-test",
+      "label": "Stress test",
+      "axis": "Extra fills from the historical floor",
+      "unit": "extra units",
+      "note": "Equal purchases within each pair. Logged demand and a 50% stress case.",
+      "question": "Would a tighter purchasing limit help?",
+      "read": "Positive values favour the floor. Check how that sign shifts across purchasing limits and higher assumed demand.",
+      "rows": [
+        [
+          "6,126 · +0%",
+          -523,
+          null,
+          null,
+          "49,008 units purchased per rule"
+        ],
+        [
+          "6,126 · +50%",
+          -805,
+          null,
+          null,
+          "49,008 units purchased per rule"
+        ],
+        [
+          "12,252 · +0%",
+          -781,
+          null,
+          null,
+          "98,016 units purchased per rule"
+        ],
+        [
+          "12,252 · +50%",
+          229,
+          null,
+          null,
+          "98,016 units purchased per rule"
+        ],
+        [
+          "18,378 · +0%",
+          1913,
+          null,
+          null,
+          "147,024 units purchased per rule"
+        ],
+        [
+          "18,378 · +50%",
+          -330,
+          null,
+          null,
+          "147,024 units purchased per rule"
+        ]
+      ],
+      "goal": 0,
+      "step": 50,
+      "precision": 0,
+      "direction": "ge"
+    },
+    {
+      "id": "olist-orders",
+      "label": "Olist orders",
+      "axis": "On-time difference among verified receipts",
+      "unit": "extra on-time orders",
+      "note": "Optimized allocation minus spreading the same extra promised days, in expectation.",
+      "question": "Would the rule travel to the next period?",
+      "read": "After fitting on 50,466 orders, the ranking reverses in July–August. Unknown receipts allow both signs in each period. This is a separate Brazilian delivery study.",
+      "rows": [
+        [
+          "Apr–Jun",
+          -4.699,
+          null,
+          null,
+          "19,643 verified · 9,165 extra days · bounds over all orders -0.54 to +0.29 pp"
+        ],
+        [
+          "Jul–Aug",
+          54.1369,
+          null,
+          null,
+          "12,507 verified · 6,388 extra days · bounds over all orders -0.37 to +0.93 pp"
+        ]
+      ],
+      "goal": 0,
+      "step": 1,
+      "precision": 2,
+      "direction": "ge"
+    }
+  ]
+}

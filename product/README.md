@@ -86,3 +86,9 @@ Save a baseline in the relevant view, change one input and open **Compare**. Eac
 - **Are the units going to the right items?** Save a draft. Switch the ordering rule and keep the review week and allowance fixed. Check unspent units first, then use the ledger to find shortages that remain despite excess stock elsewhere.
 - **Where did the cost difference come from?** Compare two completed runs over the same number of weeks. Check the cost of holding stock and the penalty for unmet demand separately. Recorded sales serve as the demand proxy.
 - **Did the delivery change or the promise?** Reveal a cohort and save it. Change only the allowed days and reveal again. The same orders arrived on the same dates. The rate changes because the promise moved.
+
+## What do you miss when stock runs out?
+
+When empty shelves hide demand, a historical floor adds 10,241 fills but also 17,399 purchases. Require identical purchases and the same correction loses 781 fills.
+
+[Open the comparison](https://retail-replenishment.limingrui2.chatgpt.site/?study=shared-cap) · [Data and method](validation/README.md) · [Recomputed results](validation/results.json) · [Olist design and licence](validation/OLIST.md)

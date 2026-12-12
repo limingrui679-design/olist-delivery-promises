@@ -1,0 +1,524 @@
+{
+  "skus": 1084,
+  "reviews": [
+    "2011-08-15",
+    "2011-08-29",
+    "2011-09-12",
+    "2011-09-26",
+    "2011-10-10",
+    "2011-10-24",
+    "2011-11-07",
+    "2011-11-21"
+  ],
+  "logged_history_check": {
+    "filled": 101078,
+    "demand": 288580,
+    "fill_pct": 35.026,
+    "ordered": 98016,
+    "ending": 14061,
+    "pipeline": 12252,
+    "cost19": 3697334,
+    "empty_sku_weeks": 7430,
+    "fills_by_review": [
+      11196,
+      11464,
+      11916,
+      13133,
+      12929,
+      15599,
+      12929,
+      11912
+    ]
+  },
+  "cases": [
+    {
+      "cap": 6126,
+      "uplift_pct": 0,
+      "policies": {
+        "served": {
+          "filled": 47594,
+          "demand": 288580,
+          "fill_pct": 16.4925,
+          "ordered": 47084,
+          "ending": 5178,
+          "pipeline": 6034,
+          "cost19": 4623779,
+          "empty_sku_weeks": 10382
+        },
+        "floor": {
+          "filled": 48571,
+          "demand": 288580,
+          "fill_pct": 16.831,
+          "ordered": 49008,
+          "ending": 6033,
+          "pipeline": 6126,
+          "cost19": 4609711,
+          "empty_sku_weeks": 8193
+        },
+        "fixed": {
+          "filled": 44475,
+          "demand": 288580,
+          "fill_pct": 15.4117,
+          "ordered": 49008,
+          "ending": 10129,
+          "pipeline": 6126,
+          "cost19": 4709661,
+          "empty_sku_weeks": 6802
+        }
+      },
+      "equal_purchases": {
+        "served": {
+          "filled": 49094,
+          "cost19": 4596112,
+          "ending": 5510
+        },
+        "floor": {
+          "filled": 48571,
+          "cost19": 4609711,
+          "ending": 6033
+        },
+        "floor_minus_served": -523
+      },
+      "floor_minus_served": 977,
+      "floor_minus_fixed": 4096
+    },
+    {
+      "cap": 6126,
+      "uplift_pct": 25,
+      "policies": {
+        "served": {
+          "filled": 48219,
+          "demand": 361378,
+          "fill_pct": 13.3431,
+          "ordered": 47435,
+          "ending": 5004,
+          "pipeline": 5934,
+          "cost19": 5991996,
+          "empty_sku_weeks": 10702
+        },
+        "floor": {
+          "filled": 48796,
+          "demand": 361378,
+          "fill_pct": 13.5028,
+          "ordered": 49008,
+          "ending": 5808,
+          "pipeline": 6126,
+          "cost19": 5985573,
+          "empty_sku_weeks": 8615
+        },
+        "fixed": {
+          "filled": 45112,
+          "demand": 361378,
+          "fill_pct": 12.4833,
+          "ordered": 49008,
+          "ending": 9492,
+          "pipeline": 6126,
+          "cost19": 6077261,
+          "empty_sku_weeks": 7265
+        }
+      },
+      "equal_purchases": {
+        "served": {
+          "filled": 49428,
+          "cost19": 5969535,
+          "ending": 5176
+        },
+        "floor": {
+          "filled": 48796,
+          "cost19": 5985573,
+          "ending": 5808
+        },
+        "floor_minus_served": -632
+      },
+      "floor_minus_served": 577,
+      "floor_minus_fixed": 3684
+    },
+    {
+      "cap": 6126,
+      "uplift_pct": 50,
+      "policies": {
+        "served": {
+          "filled": 48669,
+          "demand": 434661,
+          "fill_pct": 11.197,
+          "ordered": 47738,
+          "ending": 4691,
+          "pipeline": 6100,
+          "cost19": 7373599,
+          "empty_sku_weeks": 11109
+        },
+        "floor": {
+          "filled": 48980,
+          "demand": 434661,
+          "fill_pct": 11.2686,
+          "ordered": 49008,
+          "ending": 5624,
+          "pipeline": 6126,
+          "cost19": 7372191,
+          "empty_sku_weeks": 9161
+        },
+        "fixed": {
+          "filled": 45576,
+          "demand": 434661,
+          "fill_pct": 10.4854,
+          "ordered": 49008,
+          "ending": 9028,
+          "pipeline": 6126,
+          "cost19": 7457711,
+          "empty_sku_weeks": 7879
+        }
+      },
+      "equal_purchases": {
+        "served": {
+          "filled": 49785,
+          "cost19": 7352767,
+          "ending": 4819
+        },
+        "floor": {
+          "filled": 48980,
+          "cost19": 7372191,
+          "ending": 5624
+        },
+        "floor_minus_served": -805
+      },
+      "floor_minus_served": 311,
+      "floor_minus_fixed": 3404
+    },
+    {
+      "cap": 12252,
+      "uplift_pct": 0,
+      "policies": {
+        "served": {
+          "filled": 83911,
+          "demand": 288580,
+          "fill_pct": 29.0772,
+          "ordered": 76133,
+          "ending": 13089,
+          "pipeline": 8508,
+          "cost19": 4022221,
+          "empty_sku_weeks": 7479,
+          "fills_by_review": [
+            11196,
+            11464,
+            11600,
+            9366,
+            9724,
+            10807,
+            9527,
+            10227
+          ]
+        },
+        "floor": {
+          "filled": 94152,
+          "demand": 288580,
+          "fill_pct": 32.626,
+          "ordered": 93532,
+          "ending": 16503,
+          "pipeline": 12252,
+          "cost19": 3845495,
+          "empty_sku_weeks": 5500,
+          "fills_by_review": [
+            11196,
+            11464,
+            11669,
+            10965,
+            10815,
+            13485,
+            12673,
+            11885
+          ]
+        },
+        "fixed": {
+          "filled": 64586,
+          "demand": 288580,
+          "fill_pct": 22.3806,
+          "ordered": 57467,
+          "ending": 14686,
+          "pipeline": 7570,
+          "cost19": 4391974,
+          "empty_sku_weeks": 5307,
+          "fills_by_review": [
+            11196,
+            8482,
+            7752,
+            6917,
+            7539,
+            7626,
+            8071,
+            7003
+          ]
+        }
+      },
+      "equal_purchases": {
+        "served": {
+          "filled": 98334,
+          "cost19": 3770848,
+          "ending": 16805
+        },
+        "floor": {
+          "filled": 97553,
+          "cost19": 3784649,
+          "ending": 17586
+        },
+        "floor_minus_served": -781
+      },
+      "floor_minus_served": 10241,
+      "floor_minus_fixed": 29566
+    },
+    {
+      "cap": 12252,
+      "uplift_pct": 25,
+      "policies": {
+        "served": {
+          "filled": 91563,
+          "demand": 361378,
+          "fill_pct": 25.3372,
+          "ordered": 85769,
+          "ending": 12419,
+          "pipeline": 11162,
+          "cost19": 5247908,
+          "empty_sku_weeks": 7902
+        },
+        "floor": {
+          "filled": 99312,
+          "demand": 361378,
+          "fill_pct": 27.4815,
+          "ordered": 96920,
+          "ending": 14731,
+          "pipeline": 12252,
+          "cost19": 5111982,
+          "empty_sku_weeks": 6061
+        },
+        "fixed": {
+          "filled": 67336,
+          "demand": 361378,
+          "fill_pct": 18.6331,
+          "ordered": 59878,
+          "ending": 13825,
+          "pipeline": 8092,
+          "cost19": 5715245,
+          "empty_sku_weeks": 5830
+        }
+      },
+      "equal_purchases": {
+        "served": {
+          "filled": 100671,
+          "cost19": 5084332,
+          "ending": 14468
+        },
+        "floor": {
+          "filled": 100080,
+          "cost19": 5097974,
+          "ending": 15059
+        },
+        "floor_minus_served": -591
+      },
+      "floor_minus_served": 7749,
+      "floor_minus_fixed": 31976
+    },
+    {
+      "cap": 12252,
+      "uplift_pct": 50,
+      "policies": {
+        "served": {
+          "filled": 97405,
+          "demand": 434661,
+          "fill_pct": 22.4094,
+          "ordered": 92109,
+          "ending": 11827,
+          "pipeline": 12252,
+          "cost19": 6520230,
+          "empty_sku_weeks": 8532
+        },
+        "floor": {
+          "filled": 101852,
+          "demand": 434661,
+          "fill_pct": 23.4325,
+          "ordered": 98016,
+          "ending": 13287,
+          "pipeline": 12252,
+          "cost19": 6443422,
+          "empty_sku_weeks": 6683
+        },
+        "fixed": {
+          "filled": 69866,
+          "demand": 434661,
+          "fill_pct": 16.0737,
+          "ordered": 61924,
+          "ending": 12956,
+          "pipeline": 8477,
+          "cost19": 7052891,
+          "empty_sku_weeks": 6492
+        }
+      },
+      "equal_purchases": {
+        "served": {
+          "filled": 101623,
+          "cost19": 6444024,
+          "ending": 13516
+        },
+        "floor": {
+          "filled": 101852,
+          "cost19": 6443422,
+          "ending": 13287
+        },
+        "floor_minus_served": 229
+      },
+      "floor_minus_served": 4447,
+      "floor_minus_fixed": 31986
+    },
+    {
+      "cap": 18378,
+      "uplift_pct": 0,
+      "policies": {
+        "served": {
+          "filled": 93603,
+          "demand": 288580,
+          "fill_pct": 32.4357,
+          "ordered": 79387,
+          "ending": 16090,
+          "pipeline": 9565,
+          "cost19": 3879370,
+          "empty_sku_weeks": 6934
+        },
+        "floor": {
+          "filled": 104905,
+          "demand": 288580,
+          "fill_pct": 36.3521,
+          "ordered": 100460,
+          "ending": 20642,
+          "pipeline": 14784,
+          "cost19": 3687240,
+          "empty_sku_weeks": 5043
+        },
+        "fixed": {
+          "filled": 70176,
+          "demand": 288580,
+          "fill_pct": 24.3177,
+          "ordered": 53797,
+          "ending": 16396,
+          "pipeline": 7096,
+          "cost19": 4313367,
+          "empty_sku_weeks": 5000
+        }
+      },
+      "equal_purchases": {
+        "served": {
+          "filled": 132798,
+          "cost19": 3245390,
+          "ending": 35719
+        },
+        "floor": {
+          "filled": 134711,
+          "cost19": 3202367,
+          "ending": 33806
+        },
+        "floor_minus_served": 1913
+      },
+      "floor_minus_served": 11302,
+      "floor_minus_fixed": 34729
+    },
+    {
+      "cap": 18378,
+      "uplift_pct": 25,
+      "policies": {
+        "served": {
+          "filled": 104431,
+          "demand": 361378,
+          "fill_pct": 28.898,
+          "ordered": 91775,
+          "ending": 15518,
+          "pipeline": 11697,
+          "cost19": 5046147,
+          "empty_sku_weeks": 7371
+        },
+        "floor": {
+          "filled": 117343,
+          "demand": 361378,
+          "fill_pct": 32.471,
+          "ordered": 115256,
+          "ending": 20192,
+          "pipeline": 17592,
+          "cost19": 4823911,
+          "empty_sku_weeks": 5475
+        },
+        "fixed": {
+          "filled": 73628,
+          "demand": 361378,
+          "fill_pct": 20.3742,
+          "ordered": 56458,
+          "ending": 15382,
+          "pipeline": 7319,
+          "cost19": 5620415,
+          "empty_sku_weeks": 5611
+        }
+      },
+      "equal_purchases": {
+        "served": {
+          "filled": 140766,
+          "cost19": 4433356,
+          "ending": 27751
+        },
+        "floor": {
+          "filled": 141380,
+          "cost19": 4418923,
+          "ending": 27137
+        },
+        "floor_minus_served": 614
+      },
+      "floor_minus_served": 12912,
+      "floor_minus_fixed": 43715
+    },
+    {
+      "cap": 18378,
+      "uplift_pct": 50,
+      "policies": {
+        "served": {
+          "filled": 114587,
+          "demand": 434661,
+          "fill_pct": 26.3624,
+          "ordered": 102913,
+          "ending": 15342,
+          "pipeline": 12855,
+          "cost19": 6236003,
+          "empty_sku_weeks": 7936
+        },
+        "floor": {
+          "filled": 128797,
+          "demand": 434661,
+          "fill_pct": 29.6316,
+          "ordered": 127293,
+          "ending": 19989,
+          "pipeline": 18378,
+          "cost19": 5989413,
+          "empty_sku_weeks": 5981
+        },
+        "fixed": {
+          "filled": 76448,
+          "demand": 434661,
+          "fill_pct": 17.588,
+          "ordered": 58958,
+          "ending": 14476,
+          "pipeline": 7905,
+          "cost19": 6950517,
+          "empty_sku_weeks": 6279
+        }
+      },
+      "equal_purchases": {
+        "served": {
+          "filled": 145167,
+          "cost19": 5710256,
+          "ending": 23350
+        },
+        "floor": {
+          "filled": 144837,
+          "cost19": 5715402,
+          "ending": 23680
+        },
+        "floor_minus_served": -330
+      },
+      "floor_minus_served": 14210,
+      "floor_minus_fixed": 52349
+    }
+  ]
+}

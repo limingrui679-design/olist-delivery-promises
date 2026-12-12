@@ -11,15 +11,56 @@
     <link rel="icon" href="data:," />
     <link rel="stylesheet" href="./core.css" />
     <link rel="stylesheet" href="./style.css" />
+    <link rel="stylesheet" href="./study.css" />
+    <meta name="theme-color" content="#103a37" />
+    <meta property="og:site_name" content="Replenishment Lab" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Replenishment Lab · More sales or just more stock?" />
+    <meta
+      property="og:description"
+      content="When empty shelves hide demand, a historical floor adds 10,241 fills but also 17,399 purchases. Require identical purchases and the same correction loses 781 fills."
+    />
+    <meta
+      property="og:image"
+      content="https://retail-replenishment.limingrui2.chatgpt.site/og.png"
+    />
+    <meta
+      property="og:image:alt"
+      content="Extra units filled by the historical floor. When empty shelves hide demand, a historical floor adds 10,241 fills but also 17,399 purchases. Require identical purchases and the same correction loses 781 fills."
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body data-product="retail">
     <a href="#work" class="skip">Skip to experiment</a>
     <header id="nav"></header>
     <main id="work" tabindex="-1"><p role="status">Loading the experiment…</p></main>
+    <section class="study-shelf" aria-labelledby="study-entry">
+      <img
+        loading="lazy"
+        width="1200"
+        height="630"
+        src="/og.png"
+        alt="Extra units filled by the historical floor. When empty shelves hide demand, a historical floor adds 10,241 fills but also 17,399 purchases. Require identical purchases and the same correction loses 781 fills."
+      />
+      <div>
+        <span class="study-kicker">UK stock · 1,084 SKUs · 8 reviews</span>
+        <h2 id="study-entry">What do you miss when stock runs out?</h2>
+        <p>
+          When empty shelves hide demand, a historical floor adds 10,241 fills but also 17,399
+          purchases. Require identical purchases and the same correction loses 781 fills.
+        </p>
+        <button type="button" data-study-open="entry" aria-haspopup="dialog">
+          Explore the evidence
+        </button>
+      </div>
+    </section>
     <footer id="sources"></footer>
     <dialog id="library" aria-labelledby="libtitle"></dialog>
     <div id="toast" role="status"></div>
     <noscript>Enable JavaScript to run these experiments in your browser.</noscript>
     <script type="module" src="./app.js"></script>
+    <script type="module" src="./study.js"></script>
   </body>
 </html>
