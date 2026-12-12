@@ -77,6 +77,7 @@ function clear(s) {
   s.sku = -1;
   s.page = 0;
 }
+let visitItem = false;
 function act(s, k, v) {
   if (k in choices) {
     if (!choices[k].includes(+v)) throw Error("Choose a listed scenario.");
@@ -93,10 +94,12 @@ function act(s, k, v) {
   else if (k === "reveal") s.unseal = true;
   else if (k === "sku") {
     s.sku = num(v, 0, 1083);
+    visitItem = true;
   } else if (k === "lookup") {
     const id = uk.codes.indexOf($("#find").value.trim().toUpperCase());
     if (id < 0) throw Error("Enter a SKU in this cohort.");
     s.sku = id;
+    visitItem = true;
   } else if (k === "page") s.page = num(v, 0, 135);
   else if (k === "adjust") {
     const plan = orderPlan(s),
@@ -287,6 +290,9 @@ function buy(s) {
     recent = uk.sales[z].slice(t - 12, t),
     last = run.steps[n - 1]?.row;
   const html = `<div class="apart deskintro">${intro("UK wholesale · " + uk.dates[t] + " / Review " + (n + 1) + " of 8", "What should we buy?", "Edit a proposed order before the next two weeks of sales are revealed.")}<div class="actions">${b("Run remaining reviews", "finish")}${b("Place order", "commit", "", "primary")}</div></div>
+ <nav class="desk-path" aria-label="Order review">
+  <button data-panel=".filters">Policy</button><button data-panel=".listing">Find SKU</button><button data-panel="#item">Edit draft</button>
+ </nav>
  <div class="rack"><div class="rackhead"><div><small>Purchase allowance</small><h2>${f(free)} units free</h2></div><strong>${f(run.cap)} unit limit</strong></div>
  <div class="meter">${Array.from({ length: 48 }, (_, i) => '<i class="' + (i < Math.round(48 * (1 - free / run.cap)) ? "full" : "") + '"></i>').join("")}</div>
  <div class="stock">${[
@@ -301,7 +307,7 @@ function buy(s) {
    .map(([a, v]) => "<div><small>" + a + "</small><b>" + f(v) + "</b></div>")
    .join("")}</div></div>
  ${last ? '<section class="note">Last review · ' + f(last.filled) + " units filled, " + f(last.lost) + " lost, " + f(last.ending) + " carried forward. " + b("Inspect costs", "_tab", "book", "quiet") + "</section>" : ""}
- <section class="workspace"><div class="panel stack filters"><h2>Buying policy</h2>${sel("Allocation rule", "rule", s.rule, opt)}
+ <section class="workspace"><div class="panel stack filters" role="region" aria-label="Buying policy"><h2>Buying policy</h2>${sel("Allocation rule", "rule", s.rule, opt)}
  ${seg("Delivery lead · weeks", "lead", s.lead, choices.lead)}${seg(
    "Purchase allowance",
    "allowance",
@@ -326,7 +332,7 @@ function buy(s) {
    [25, "25% cut"],
    [50, "50% cut"],
  ])}<small>Changes restart the eight reviews. Save the current run to compare it later.</small></div>
- <div class="panel listing"><div class="apart"><h2>Order book</h2><small>1,084 items</small></div>
+ <div class="panel listing" role="region" aria-label="Order book"><div class="apart"><h2>Order book</h2><small>1,084 items</small></div>
  <form id="lookup" class="row"><input id="find" aria-label="Find a stock code" maxlength="18" placeholder="Find SKU" autocomplete="off"><button>Find</button></form>
  ${table(
    ["SKU", "Position", "Plan", "Draft"],
@@ -338,12 +344,13 @@ function buy(s) {
  )}
  <div class="apart">${b("Previous", "page", s.page - 1, "", s.page ? "" : "disabled")}<small>${s.page + 1} / 136</small>${b("Next", "page", s.page + 1, "", s.page === 135 ? "disabled" : "")}</div>
  <small>Position includes stock in transit. Items are sorted by recommended units.</small></div>
- <div class="panel item" id="item"><span class="eyebrow">Stock code · ${uk.codes[z]}</span><h2>${f(q)} units drafted</h2><figure>${svg(310, 128, recent.map((x, i) => '<rect x="' + (i * 25 + 3) + '" y="' + (103 - (x * 97) / Math.max(...recent, 1)) + '" width="19" height="' + ((x * 97) / Math.max(...recent, 1) + 1) + '" fill="' + (i > 7 ? "#077764" : "#a4bfc3") + '"><title>' + uk.dates[t - 12 + i] + " · " + x + "</title></rect>").join("") + '<text x="0" y="125">12 weeks ago</text><text x="306" y="125" text-anchor="end">Last week</text>', "Sales in the preceding 12 weeks")}<figcaption>${f(sum(recent.slice(-4)))} recorded sales in four weeks</figcaption></figure>
+ <div class="panel item" id="item" role="region" aria-label="Stock code ${uk.codes[z]}"><span class="eyebrow">Stock code · ${uk.codes[z]}</span><h2>${f(q)} units drafted</h2><figure>${svg(310, 128, recent.map((x, i) => '<rect x="' + (i * 25 + 3) + '" y="' + (103 - (x * 97) / Math.max(...recent, 1)) + '" width="19" height="' + ((x * 97) / Math.max(...recent, 1) + 1) + '" fill="' + (i > 7 ? "#077764" : "#a4bfc3") + '"><title>' + uk.dates[t - 12 + i] + " · " + x + "</title></rect>").join("") + '<text x="0" y="125">12 weeks ago</text><text x="306" y="125" text-anchor="end">Last week</text>', "Sales in the preceding 12 weeks")}<figcaption>${f(sum(recent.slice(-4)))} recorded sales in four weeks</figcaption></figure>
  ${stats([
    ["On hand", f(step.opening[z])],
    ["Position", f(step.pos[z])],
  ])}
- <form id="edit" class="stack"><label>Order units<input id="qty" type="number" min="0" step="1" max="${q + free}" value="${q}" required></label><button class="primary">Apply quantity</button></form><p class="small">At most ${f(q + free)} units. Reduce one quantity to free capacity for another.</p>
+ <p class="sku-note">Suggested <b>${f(step.suggested[z])}</b> · Draft <b>${f(q)}</b> · Free <b>${f(free)}</b></p>
+ <form id="edit" class="stack"><label>Order units<input id="qty" type="number" min="0" step="1" max="${q + free}" value="${q}" required></label><button class="primary">Apply quantity</button></form><p class="small">At most ${f(q + free)} units. Reduce one quantity to free capacity for another.</p><button type="button" class="back-list" data-panel=".listing">Back to order book</button>
  ${
    Object.keys(s.edits).length
      ? "<h3>Manual edits</h3>" +
@@ -412,6 +419,22 @@ start({
   },
   render: (s) => (s.tab === "buy" ? buy(s) : s.tab === "deliver" ? delivery(s) : ledger(s)),
   ready(s, dispatch) {
+    const visit = (target) => {
+      const el = $(target);
+      if (!el) return;
+      el.tabIndex = -1;
+      el.focus({ preventScroll: true });
+      el.scrollIntoView({ block: "start" });
+    };
+    for (const btn of all("button[data-panel]")) btn.onclick = () => visit(btn.dataset.panel);
+    if (visitItem && matchMedia("(max-width:1060px)").matches && $("#item")) {
+      const here = $("#item");
+      requestAnimationFrame(() => {
+        if (here.isConnected) visit("#item");
+      });
+    }
+    visitItem = false;
+
     for (let [id, key] of [
       ["lookup", "lookup"],
       ["edit", "adjust"],

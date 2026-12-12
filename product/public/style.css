@@ -202,3 +202,40 @@
 .rack + .workspace {
   margin-top: 1.3rem;
 }
+
+.desk-path,
+.back-list {
+  display: none;
+}
+.sku-note {
+  font-size: 14px;
+  line-height: 1.55;
+  color: #284949;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 1060px) {
+  .desk-path {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+  .desk-path button,
+  .back-list {
+    font-size: 14px;
+    min-height: 44px;
+    padding: 5px 2px;
+    font-weight: 620;
+  }
+  .back-list {
+    display: block;
+    width: 100%;
+  }
+  main .workspace [tabindex="-1"] {
+    scroll-margin-top: 20px;
+  }
+  main .workspace [tabindex="-1"]:focus {
+    outline: 3px solid #0b7460;
+    outline-offset: 2px;
+  }
+}
