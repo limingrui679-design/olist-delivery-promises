@@ -1,27 +1,28 @@
-<h1 align="center">Olist Delivery Promises</h1>
+# Olist Delivery Promises
 
-<p align="center"><a href="https://limingrui679-design.github.io/olist-delivery-promises/"><strong>Open the results explorer</strong></a> · <a href="comparisons/README.md">Reference comparison</a> · <a href=".github/workflows/verify.yml">Verification</a></p>
+How much reliability can a marketplace gain if it promises each customer at most three extra days? Compare historical checkout dates with a route-specific delivery model on **32,783 Brazilian orders** across two evaluation periods. [Explore quote caps →](https://limingrui679-design.github.io/olist-delivery-promises/)
 
-What should a marketplace promise at checkout when delivery reliability differs by route? This retrospective study compares Brazil-wide, destination and seller-to-buyer route commitments against Olist's recorded promises and an independent conditional quantile forest.
+[![Paired bounds for the change in on-time coverage as the maximum per-order quote extension rises, across April–June and July–August.](comparisons/quote-cap.png)](https://limingrui679-design.github.io/olist-delivery-promises/)
 
-[Management decision](DECISION.md) · [Held-out policy table](results/policies.csv) · [Regional results](results/selected_states.csv) · [Protocol](PROTOCOL.md) · [Data and licence](data/README.md)
+## What the cap changes
 
-![Average promised days and historical on-time rates for competing delivery rules](results/frontier.png)
+With a 95th-percentile route quote and a three-day extension ceiling, the average April–June promise **shortened by 1.34 days**. Of 19,643 verified receipts, 221 moved from late to on time and 128 moved the other way. Across all 19,979 comparable orders, the possible change in punctuality ranged from **−0.06 to +1.55 percentage points** once missing receipts were included. The later period produced a different trade-off.
 
-The archive contains **99,441 orders**. A frozen comparison used **19,979** April–June orders, including **19,643** with a usable signed delivery. The route rule selected before April covered **98.79%** of those deliveries on time, against **95.83%** under the recorded promise. Average quoted time across all orders rose from **25.29 to 31.62 days**. A lower service target selected a 95th-percentile route rule that gave **97.55%** on time with a **25.89-day** average promise in the same holdout. [Selection](results/selection.json) · [Target sensitivity](results/target_sensitivity.csv)
+| Same three-day ceiling | April–June | July–August |
+| --- | ---: | ---: |
+| Comparable orders | 19,979 | 12,804 |
+| Change in average quoted days | −1.34 | +1.71 |
+| Historical → proposed on-time rate, verified receipts | 95.83% → 96.30% | 95.19% → 97.09% |
+| Possible on-time change, all orders | −0.06 to +1.55 pp | +1.53 to +3.81 pp |
 
-### Could unverified receipt dates reverse the result?
+Both periods use an April-frozen model. Each proposed quote is the earlier of the route deadline and the customer's historical quote plus the chosen allowance. Receipt bounds use the fact that lengthening an individual deadline can only move its outcome toward on time. This retrospective replay holds the actual delivery process fixed. [All 28 comparisons](comparisons/quote-budget.csv) · [Bound calculations](comparisons/receipt_bounds.py)
 
-Each order is evaluated against both its historical promise and its proposed route deadline. A longer deadline can only improve that order’s on-time indicator, a shorter one can only reduce it, and equal deadlines always agree. This yields attainable lower and upper bounds across all comparable orders when the signed delivery date is missing or unverified.
-
-For the 95th-percentile route policy, the gain over the historical promise was bounded at +1.17 to +2.78 percentage points on 19,979 April–June orders and +3.29 to +5.57 points on 12,804 July–August orders. The result concerns whether the same delivery met its quoted date. The replay holds delivery behaviour fixed when changing the promise. [Five policies, two holdouts](comparisons/receipt-bounds.csv) · [Paired bounds and inputs](comparisons/receipt_bounds.py)
-
-### Reproduce the decision
+## Reproduce and inspect
 
 ```sh
 python -m pip install -r requirements.txt
 make verify
-make reproduce
+python -m comparisons.quote_budget
 ```
 
-The code estimates discrete time-to-delivery distributions and pools sparse route histories toward the destination and then the national distribution. New routes fall back automatically. Validation and fitting use only outcomes available at each cutoff. The second chronological check uses July–August with the original policy and April fit frozen. [Policy implementation](promise/policies.py) · [Cutoffs and data visibility](results/training.csv) · [Audit checks](tools/verify.py)
+The original study compares national, regional and route distributions, hierarchical pooling and a conditional quantile forest. The reporting and fitting cutoffs, regional targets and replication results are available in the [full study](STUDY.md), [evaluation protocol](PROTOCOL.md) and [source documentation](data/README.md).

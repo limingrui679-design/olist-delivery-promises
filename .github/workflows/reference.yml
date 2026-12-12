@@ -22,3 +22,7 @@ jobs:
         run: |
           python -m comparisons.receipt_bounds --terminal-failures > "$RUNNER_TEMP/terminal.csv"
           diff -u comparisons/terminal-status-bounds.csv "$RUNNER_TEMP/terminal.csv"
+      - name: Replay per-order maximum quote extensions
+        run: |
+          python -m comparisons.quote_budget > "$RUNNER_TEMP/quotes.csv"
+          diff -u comparisons/quote-budget.csv "$RUNNER_TEMP/quotes.csv"
