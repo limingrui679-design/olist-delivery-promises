@@ -371,7 +371,29 @@ function buy(s) {
     },
   };
 }
+// Validate the complete public scenario before restoring a link.
+function canRestore(s, int, object) {
+  if (!Object.entries(choices).every(([k, options]) => options.includes(s[k]))) return false;
+  if (
+    !Object.hasOwn(rules, s.rule) ||
+    !states.includes(s.state) ||
+    !int(s.sku, -1, 1083) ||
+    !int(s.page, 0, 135) ||
+    typeof s.unseal !== "boolean"
+  )
+    return false;
+  const orders = (x) =>
+    object(x) &&
+    Object.entries(x).every(
+      ([sku, n]) => String(+sku) === sku && int(+sku, 0, 1083) && int(n, 0, 18378),
+    );
+  if (!orders(s.edits) || !Array.isArray(s.past) || s.past.length > 8 || !s.past.every(orders))
+    return false;
+  orderPlan(s);
+  return true;
+}
 start({
+  canRestore,
   defaults: initial,
   tabs,
   brand: "Replenishment Lab",

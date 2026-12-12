@@ -92,3 +92,13 @@ Save a baseline in the relevant view, change one input and open **Compare**. Eac
 When empty shelves hide demand, a historical floor adds 10,241 fills but also 17,399 purchases. Require identical purchases and the same correction loses 781 fills.
 
 [Open the comparison](https://retail-replenishment.limingrui2.chatgpt.site/?study=shared-cap) · [Data and method](validation/README.md) · [Recomputed results](validation/results.json) · [Olist design and licence](validation/OLIST.md)
+
+## Does correcting for stockouts help at the same quantity?
+
+With identical order schedules, the floor lost 6,237 fills in 2009–10 and 781 in 2010–11 at the base quantity. It won only one of six comparisons. Its 10,241 extra fills in the later capped run came with larger orders.
+
+Select intermittent products using each year's first 24 weeks. Compare recent fills with a historical floor when shelves empty. Hold opening inventory, lead time, order quantities and the proportional allocation rule fixed for eight reviews. Each percentage scales that year's training average.
+
+Both periods come from one retailer. Sales proxy demand. Inventory and missed units are simulated. The final order arrives after evaluation and cannot improve fills.
+
+[Compare the results](https://retail-replenishment.limingrui2.chatgpt.site/?replica=0.0) · [Reproduce the check](validation/replication/README.md) · [Aggregate results](validation/replication/results.json)
