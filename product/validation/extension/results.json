@@ -1,0 +1,1463 @@
+{
+  "title": "Does the sales floor help when zero stock is recorded?",
+  "answer": "Across 40 stores, the fractional sales floor covered 14 more recorded units at the fixed budget and 14 fewer when orders were capped at observed need. The rounded rule gained two at the fixed budget and tied under the cap.",
+  "metric": "Extra units of recorded sales covered vs. sales alone",
+  "unit": "",
+  "digits": 0,
+  "rows": [
+    [
+      "Rounded · 75%",
+      2,
+      "5,033 units ordered per rule across 11 reviews. 598 shifted.",
+      [
+        -1.0,
+        5.0
+      ]
+    ],
+    [
+      "Fractional · 75%",
+      14,
+      "5,033 units ordered per rule across 11 reviews. 1,803 shifted.",
+      [
+        5.0,
+        26.0
+      ]
+    ],
+    [
+      "Rounded · 100%",
+      2,
+      "6,717 units ordered per rule across 11 reviews. 781 shifted.",
+      [
+        -2.0,
+        5.0
+      ]
+    ],
+    [
+      "Fractional · 100%",
+      14,
+      "6,717 units ordered per rule across 11 reviews. 2,400 shifted.",
+      [
+        3.0,
+        28.0
+      ]
+    ],
+    [
+      "Rounded · 125%",
+      2,
+      "8,393 units ordered per rule across 11 reviews. 995 shifted.",
+      [
+        -1.0,
+        5.0
+      ]
+    ],
+    [
+      "Fractional · 125%",
+      18,
+      "8,393 units ordered per rule across 11 reviews. 3,011 shifted.",
+      [
+        6.0,
+        33.0
+      ]
+    ],
+    [
+      "Rounded · cap",
+      0,
+      "2,559 units per rule. Capped at unadjusted need.",
+      [
+        -4.0,
+        4.0
+      ]
+    ],
+    [
+      "Fractional · cap",
+      -14,
+      "2,559 units per rule. Capped at unadjusted need.",
+      [
+        -28.0,
+        -1.0
+      ]
+    ]
+  ],
+  "method": "Track 2,280 intermittent store–item pairs. At each review, compare observed sales with a historical floor applied only at recorded zero stock. Ration identical quantities by need. Check coverage of the next 14 days of gross sales above starting inventory.",
+  "boundary": "Recorded sales can miss unmet demand. These independent order simulations start from observed inventory. They do not estimate actual sales recovered by a policy.",
+  "source": "Smith (2026) · Retail Transactions and Stocks Data · CC BY 4.0",
+  "sourceUrl": "https://data.mendeley.com/datasets/27x8mjm8k4/1",
+  "details": {
+    "windows": 12475,
+    "zero_windows": 2721,
+    "source": {
+      "stock_rows": 36641,
+      "sales_rows": 125751,
+      "sku_store": 30193,
+      "observed_zero_days": 77558,
+      "unknown_days": 284212,
+      "negative_days": 7395
+    },
+    "plans": {
+      "75": {
+        "units": 5033,
+        "fills": [
+          115,
+          117,
+          129
+        ],
+        "moved": [
+          598,
+          1803
+        ],
+        "deltas": [
+          2,
+          14
+        ],
+        "intervals": [
+          [
+            -1.0,
+            5.0
+          ],
+          [
+            5.0,
+            26.0
+          ]
+        ],
+        "store_signs": [
+          3,
+          1,
+          36
+        ],
+        "by_review": [
+          {
+            "start": "2025-11-16",
+            "n": 1638,
+            "zeros": 473,
+            "units": 639,
+            "eligible_future": 25,
+            "fills": [
+              14,
+              15,
+              19
+            ],
+            "contrasts": [
+              {
+                "moved": 59,
+                "net": 1,
+                "up": 1,
+                "down": 0,
+                "available_net": 0
+              },
+              {
+                "moved": 341,
+                "net": 5,
+                "up": 5,
+                "down": 0,
+                "available_net": 0
+              }
+            ]
+          },
+          {
+            "start": "2025-11-30",
+            "n": 1627,
+            "zeros": 475,
+            "units": 636,
+            "eligible_future": 27,
+            "fills": [
+              21,
+              21,
+              24
+            ],
+            "contrasts": [
+              {
+                "moved": 68,
+                "net": 0,
+                "up": 0,
+                "down": 0,
+                "available_net": 0
+              },
+              {
+                "moved": 344,
+                "net": 3,
+                "up": 3,
+                "down": 0,
+                "available_net": 0
+              }
+            ]
+          },
+          {
+            "start": "2025-12-14",
+            "n": 1616,
+            "zeros": 439,
+            "units": 632,
+            "eligible_future": 28,
+            "fills": [
+              16,
+              16,
+              18
+            ],
+            "contrasts": [
+              {
+                "moved": 81,
+                "net": 0,
+                "up": 0,
+                "down": 0,
+                "available_net": 0
+              },
+              {
+                "moved": 384,
+                "net": 2,
+                "up": 2,
+                "down": 0,
+                "available_net": 0
+              }
+            ]
+          },
+          {
+            "start": "2025-12-28",
+            "n": 1535,
+            "zeros": 509,
+            "units": 600,
+            "eligible_future": 20,
+            "fills": [
+              16,
+              16,
+              17
+            ],
+            "contrasts": [
+              {
+                "moved": 34,
+                "net": 0,
+                "up": 0,
+                "down": 0,
+                "available_net": 0
+              },
+              {
+                "moved": 197,
+                "net": 1,
+                "up": 2,
+                "down": 1,
+                "available_net": 0
+              }
+            ]
+          },
+          {
+            "start": "2026-01-11",
+            "n": 943,
+            "zeros": 45,
+            "units": 387,
+            "eligible_future": 2,
+            "fills": [
+              1,
+              2,
+              2
+            ],
+            "contrasts": [
+              {
+                "moved": 2,
+                "net": 1,
+                "up": 1,
+                "down": 0,
+                "available_net": 0
+              },
+              {
+                "moved": 8,
+                "net": 1,
+                "up": 1,
+                "down": 0,
+                "available_net": 0
+              }
+            ]
+          },
+          {
+            "start": "2026-01-25",
+            "n": 911,
+            "zeros": 48,
+            "units": 372,
+            "eligible_future": 7,
+            "fills": [
+              6,
+              6,
+              6
+            ],
+            "contrasts": [
+              {
+                "moved": 19,
+                "net": 0,
+                "up": 0,
+                "down": 0,
+                "available_net": 0
+              },
+              {
+                "moved": 16,
+                "net": 0,
+                "up": 0,
+                "down": 0,
+                "available_net": 0
+              }
+            ]
+          },
+          {
+            "start": "2026-02-08",
+            "n": 876,
+            "zeros": 38,
+            "units": 366,
+            "eligible_future": 2,
+            "fills": [
+              0,
+              0,
+              0
+            ],
+            "contrasts": [
+              {
+                "moved": 76,
+                "net": 0,
+                "up": 0,
+                "down": 0,
+                "available_net": 0
+              },
+              {
+                "moved": 73,
+                "net": 0,
+                "up": 0,
+                "down": 0,
+                "available_net": 0
+              }
+            ]
+          },
+          {
+            "start": "2026-02-22",
+            "n": 867,
+            "zeros": 63,
+            "units": 363,
+            "eligible_future": 15,
+            "fills": [
+              5,
+              6,
+              6
+            ],
+            "contrasts": [
+              {
+                "moved": 52,
+                "net": 1,
+                "up": 1,
+                "down": 0,
+                "available_net": 0
+              },
+              {
+                "moved": 91,
+                "net": 1,
+                "up": 1,
+                "down": 0,
+                "available_net": 0
+              }
+            ]
+          },
+          {
+            "start": "2026-03-08",
+            "n": 798,
+            "zeros": 183,
+            "units": 332,
+            "eligible_future": 31,
+            "fills": [
+              21,
+              20,
+              22
+            ],
+            "contrasts": [
+              {
+                "moved": 59,
+                "net": -1,
+                "up": 0,
+                "down": 1,
+                "available_net": -1
+              },
+              {
+                "moved": 86,
+                "net": 1,
+                "up": 2,
+                "down": 1,
+                "available_net": -1
+              }
+            ]
+          },
+          {
+            "start": "2026-03-22",
+            "n": 774,
+            "zeros": 203,
+            "units": 325,
+            "eligible_future": 12,
+            "fills": [
+              10,
+              10,
+              10
+            ],
+            "contrasts": [
+              {
+                "moved": 90,
+                "net": 0,
+                "up": 0,
+                "down": 0,
+                "available_net": 0
+              },
+              {
+                "moved": 145,
+                "net": 0,
+                "up": 0,
+                "down": 0,
+                "available_net": 0
+              }
+            ]
+          },
+          {
+            "start": "2026-04-05",
+            "n": 890,
+            "zeros": 245,
+            "units": 381,
+            "eligible_future": 6,
+            "fills": [
+              5,
+              5,
+              5
+            ],
+            "contrasts": [
+              {
+                "moved": 58,
+                "net": 0,
+                "up": 0,
+                "down": 0,
+                "available_net": 0
+              },
+              {
+                "moved": 118,
+                "net": 0,
+                "up": 0,
+                "down": 0,
+                "available_net": 0
+              }
+            ]
+          }
+        ]
+      },
+      "100": {
+        "units": 6717,
+        "fills": [
+          116,
+          118,
+          130
+        ],
+        "moved": [
+          781,
+          2400
+        ],
+        "deltas": [
+          2,
+          14
+        ],
+        "intervals": [
+          [
+            -2.0,
+            5.0
+          ],
+          [
+            3.0,
+            28.0
+          ]
+        ],
+        "store_signs": [
+          3,
+          1,
+          36
+        ],
+        "by_review": [
+          {
+            "start": "2025-11-16",
+            "n": 1638,
+            "zeros": 473,
+            "units": 853,
+            "eligible_future": 25,
+            "fills": [
+              14,
+              15,
+              19
+            ],
+            "contrasts": [
+              {
+                "moved": 76,
+                "net": 1,
+                "up": 1,
+                "down": 0,
+                "available_net": 0
+              },
+              {
+                "moved": 432,
+                "net": 5,
+                "up": 5,
+                "down": 0,
+                "available_net": 0
+              }
+            ]
+          },
+          {
+            "start": "2025-11-30",
+            "n": 1627,
+            "zeros": 475,
+            "units": 849,
+            "eligible_future": 27,
+            "fills": [
+              21,
+              21,
+              25
+            ],
+            "contrasts": [
+              {
+                "moved": 89,
+                "net": 0,
+                "up": 0,
+                "down": 0,
+                "available_net": 0
+              },
+              {
+                "moved": 454,
+                "net": 4,
+                "up": 4,
+                "down": 0,
+                "available_net": 1
+              }
+            ]
+          },
+          {
+            "start": "2025-12-14",
+            "n": 1616,
+            "zeros": 439,
+            "units": 843,
+            "eligible_future": 28,
+            "fills": [
+              16,
+              16,
+              18
+            ],
+            "contrasts": [
+              {
+                "moved": 106,
+                "net": 0,
+                "up": 0,
+                "down": 0,
+                "available_net": 0
+              },
+              {
+                "moved": 487,
+                "net": 2,
+                "up": 2,
+                "down": 0,
+                "available_net": 0
+              }
+            ]
+          },
+          {
+            "start": "2025-12-28",
+            "n": 1535,
+            "zeros": 509,
+            "units": 801,
+            "eligible_future": 20,
+            "fills": [
+              16,
+              16,
+              17
+            ],
+            "contrasts": [
+              {
+                "moved": 44,
+                "net": 0,
+                "up": 0,
+                "down": 0,
+                "available_net": 0
+              },
+              {
+                "moved": 290,
+                "net": 1,
+                "up": 2,
+                "down": 1,
+                "available_net": 0
+              }
+            ]
+          },
+          {
+            "start": "2026-01-11",
+            "n": 943,
+            "zeros": 45,
+            "units": 517,
+            "eligible_future": 2,
+            "fills": [
+              1,
+              2,
+              2
+            ],
+            "contrasts": [
+              {
+                "moved": 2,
+                "net": 1,
+                "up": 1,
+                "down": 0,
+                "available_net": 0
+              },
+              {
+                "moved": 16,
+                "net": 1,
+                "up": 1,
+                "down": 0,
+                "available_net": 0
+              }
+            ]
+          },
+          {
+            "start": "2026-01-25",
+            "n": 911,
+            "zeros": 48,
+            "units": 497,
+            "eligible_future": 7,
+            "fills": [
+              6,
+              6,
+              6
+            ],
+            "contrasts": [
+              {
+                "moved": 24,
+                "net": 0,
+                "up": 0,
+                "down": 0,
+                "available_net": 0
+              },
+              {
+                "moved": 20,
+                "net": 0,
+                "up": 0,
+                "down": 0,
+                "available_net": 0
+              }
+            ]
+          },
+          {
+            "start": "2026-02-08",
+            "n": 876,
+            "zeros": 38,
+            "units": 488,
+            "eligible_future": 2,
+            "fills": [
+              0,
+              0,
+              0
+            ],
+            "contrasts": [
+              {
+                "moved": 100,
+                "net": 0,
+                "up": 0,
+                "down": 0,
+                "available_net": 0
+              },
+              {
+                "moved": 96,
+                "net": 0,
+                "up": 0,
+                "down": 0,
+                "available_net": 0
+              }
+            ]
+          },
+          {
+            "start": "2026-02-22",
+            "n": 867,
+            "zeros": 63,
+            "units": 484,
+            "eligible_future": 15,
+            "fills": [
+              5,
+              6,
+              6
+            ],
+            "contrasts": [
+              {
+                "moved": 69,
+                "net": 1,
+                "up": 1,
+                "down": 0,
+                "available_net": 0
+              },
+              {
+                "moved": 122,
+                "net": 1,
+                "up": 1,
+                "down": 0,
+                "available_net": 0
+              }
+            ]
+          },
+          {
+            "start": "2026-03-08",
+            "n": 798,
+            "zeros": 183,
+            "units": 443,
+            "eligible_future": 31,
+            "fills": [
+              21,
+              21,
+              22
+            ],
+            "contrasts": [
+              {
+                "moved": 70,
+                "net": 0,
+                "up": 0,
+                "down": 0,
+                "available_net": 0
+              },
+              {
+                "moved": 121,
+                "net": 1,
+                "up": 2,
+                "down": 1,
+                "available_net": -1
+              }
+            ]
+          },
+          {
+            "start": "2026-03-22",
+            "n": 774,
+            "zeros": 203,
+            "units": 434,
+            "eligible_future": 12,
+            "fills": [
+              11,
+              10,
+              10
+            ],
+            "contrasts": [
+              {
+                "moved": 109,
+                "net": -1,
+                "up": 0,
+                "down": 1,
+                "available_net": -1
+              },
+              {
+                "moved": 194,
+                "net": -1,
+                "up": 0,
+                "down": 1,
+                "available_net": -1
+              }
+            ]
+          },
+          {
+            "start": "2026-04-05",
+            "n": 890,
+            "zeros": 245,
+            "units": 508,
+            "eligible_future": 6,
+            "fills": [
+              5,
+              5,
+              5
+            ],
+            "contrasts": [
+              {
+                "moved": 92,
+                "net": 0,
+                "up": 0,
+                "down": 0,
+                "available_net": 0
+              },
+              {
+                "moved": 168,
+                "net": 0,
+                "up": 0,
+                "down": 0,
+                "available_net": 0
+              }
+            ]
+          }
+        ]
+      },
+      "125": {
+        "units": 8393,
+        "fills": [
+          117,
+          119,
+          135
+        ],
+        "moved": [
+          995,
+          3011
+        ],
+        "deltas": [
+          2,
+          18
+        ],
+        "intervals": [
+          [
+            -1.0,
+            5.0
+          ],
+          [
+            6.0,
+            33.0
+          ]
+        ],
+        "store_signs": [
+          3,
+          1,
+          36
+        ],
+        "by_review": [
+          {
+            "start": "2025-11-16",
+            "n": 1638,
+            "zeros": 473,
+            "units": 1066,
+            "eligible_future": 25,
+            "fills": [
+              14,
+              15,
+              20
+            ],
+            "contrasts": [
+              {
+                "moved": 100,
+                "net": 1,
+                "up": 1,
+                "down": 0,
+                "available_net": 0
+              },
+              {
+                "moved": 539,
+                "net": 6,
+                "up": 6,
+                "down": 0,
+                "available_net": 0
+              }
+            ]
+          },
+          {
+            "start": "2025-11-30",
+            "n": 1627,
+            "zeros": 475,
+            "units": 1061,
+            "eligible_future": 27,
+            "fills": [
+              21,
+              21,
+              25
+            ],
+            "contrasts": [
+              {
+                "moved": 112,
+                "net": 0,
+                "up": 0,
+                "down": 0,
+                "available_net": 0
+              },
+              {
+                "moved": 556,
+                "net": 4,
+                "up": 4,
+                "down": 0,
+                "available_net": 1
+              }
+            ]
+          },
+          {
+            "start": "2025-12-14",
+            "n": 1616,
+            "zeros": 439,
+            "units": 1053,
+            "eligible_future": 28,
+            "fills": [
+              16,
+              16,
+              18
+            ],
+            "contrasts": [
+              {
+                "moved": 139,
+                "net": 0,
+                "up": 0,
+                "down": 0,
+                "available_net": 0
+              },
+              {
+                "moved": 603,
+                "net": 2,
+                "up": 2,
+                "down": 0,
+                "available_net": 0
+              }
+            ]
+          },
+          {
+            "start": "2025-12-28",
+            "n": 1535,
+            "zeros": 509,
+            "units": 1001,
+            "eligible_future": 20,
+            "fills": [
+              16,
+              16,
+              18
+            ],
+            "contrasts": [
+              {
+                "moved": 53,
+                "net": 0,
+                "up": 0,
+                "down": 0,
+                "available_net": 0
+              },
+              {
+                "moved": 391,
+                "net": 2,
+                "up": 2,
+                "down": 0,
+                "available_net": 0
+              }
+            ]
+          },
+          {
+            "start": "2026-01-11",
+            "n": 943,
+            "zeros": 45,
+            "units": 646,
+            "eligible_future": 2,
+            "fills": [
+              1,
+              2,
+              2
+            ],
+            "contrasts": [
+              {
+                "moved": 3,
+                "net": 1,
+                "up": 1,
+                "down": 0,
+                "available_net": 0
+              },
+              {
+                "moved": 10,
+                "net": 1,
+                "up": 1,
+                "down": 0,
+                "available_net": 0
+              }
+            ]
+          },
+          {
+            "start": "2026-01-25",
+            "n": 911,
+            "zeros": 48,
+            "units": 621,
+            "eligible_future": 7,
+            "fills": [
+              6,
+              6,
+              6
+            ],
+            "contrasts": [
+              {
+                "moved": 32,
+                "net": 0,
+                "up": 0,
+                "down": 0,
+                "available_net": 0
+              },
+              {
+                "moved": 31,
+                "net": 0,
+                "up": 0,
+                "down": 0,
+                "available_net": 0
+              }
+            ]
+          },
+          {
+            "start": "2026-02-08",
+            "n": 876,
+            "zeros": 38,
+            "units": 610,
+            "eligible_future": 2,
+            "fills": [
+              0,
+              0,
+              0
+            ],
+            "contrasts": [
+              {
+                "moved": 126,
+                "net": 0,
+                "up": 0,
+                "down": 0,
+                "available_net": 0
+              },
+              {
+                "moved": 123,
+                "net": 0,
+                "up": 0,
+                "down": 0,
+                "available_net": 0
+              }
+            ]
+          },
+          {
+            "start": "2026-02-22",
+            "n": 867,
+            "zeros": 63,
+            "units": 605,
+            "eligible_future": 15,
+            "fills": [
+              5,
+              6,
+              6
+            ],
+            "contrasts": [
+              {
+                "moved": 87,
+                "net": 1,
+                "up": 1,
+                "down": 0,
+                "available_net": 0
+              },
+              {
+                "moved": 155,
+                "net": 1,
+                "up": 1,
+                "down": 0,
+                "available_net": 0
+              }
+            ]
+          },
+          {
+            "start": "2026-03-08",
+            "n": 798,
+            "zeros": 183,
+            "units": 553,
+            "eligible_future": 31,
+            "fills": [
+              22,
+              21,
+              24
+            ],
+            "contrasts": [
+              {
+                "moved": 88,
+                "net": -1,
+                "up": 0,
+                "down": 1,
+                "available_net": -1
+              },
+              {
+                "moved": 144,
+                "net": 2,
+                "up": 3,
+                "down": 1,
+                "available_net": -1
+              }
+            ]
+          },
+          {
+            "start": "2026-03-22",
+            "n": 774,
+            "zeros": 203,
+            "units": 542,
+            "eligible_future": 12,
+            "fills": [
+              11,
+              11,
+              10
+            ],
+            "contrasts": [
+              {
+                "moved": 145,
+                "net": 0,
+                "up": 0,
+                "down": 0,
+                "available_net": 0
+              },
+              {
+                "moved": 238,
+                "net": -1,
+                "up": 0,
+                "down": 1,
+                "available_net": -1
+              }
+            ]
+          },
+          {
+            "start": "2026-04-05",
+            "n": 890,
+            "zeros": 245,
+            "units": 635,
+            "eligible_future": 6,
+            "fills": [
+              5,
+              5,
+              6
+            ],
+            "contrasts": [
+              {
+                "moved": 110,
+                "net": 0,
+                "up": 0,
+                "down": 0,
+                "available_net": 0
+              },
+              {
+                "moved": 221,
+                "net": 1,
+                "up": 1,
+                "down": 0,
+                "available_net": 0
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "limit_to_signal": {
+      "units": 2559,
+      "fills": [
+        111,
+        111,
+        97
+      ],
+      "moved": [
+        265,
+        771
+      ],
+      "deltas": [
+        0,
+        -14
+      ],
+      "intervals": [
+        [
+          -4.0,
+          4.0
+        ],
+        [
+          -28.0,
+          -1.0
+        ]
+      ],
+      "store_signs": [
+        3,
+        3,
+        34
+      ],
+      "by_review": [
+        {
+          "start": "2025-11-16",
+          "n": 1638,
+          "zeros": 473,
+          "units": 232,
+          "eligible_future": 25,
+          "fills": [
+            14,
+            14,
+            10
+          ],
+          "contrasts": [
+            {
+              "moved": 17,
+              "net": 0,
+              "up": 1,
+              "down": 1,
+              "available_net": -1
+            },
+            {
+              "moved": 99,
+              "net": -4,
+              "up": 2,
+              "down": 6,
+              "available_net": -3
+            }
+          ]
+        },
+        {
+          "start": "2025-11-30",
+          "n": 1627,
+          "zeros": 475,
+          "units": 235,
+          "eligible_future": 27,
+          "fills": [
+            21,
+            21,
+            18
+          ],
+          "contrasts": [
+            {
+              "moved": 20,
+              "net": 0,
+              "up": 0,
+              "down": 0,
+              "available_net": 0
+            },
+            {
+              "moved": 102,
+              "net": -3,
+              "up": 2,
+              "down": 5,
+              "available_net": 0
+            }
+          ]
+        },
+        {
+          "start": "2025-12-14",
+          "n": 1616,
+          "zeros": 439,
+          "units": 220,
+          "eligible_future": 28,
+          "fills": [
+            16,
+            16,
+            11
+          ],
+          "contrasts": [
+            {
+              "moved": 24,
+              "net": 0,
+              "up": 0,
+              "down": 0,
+              "available_net": 0
+            },
+            {
+              "moved": 102,
+              "net": -5,
+              "up": 1,
+              "down": 6,
+              "available_net": 0
+            }
+          ]
+        },
+        {
+          "start": "2025-12-28",
+          "n": 1535,
+          "zeros": 509,
+          "units": 599,
+          "eligible_future": 20,
+          "fills": [
+            16,
+            16,
+            17
+          ],
+          "contrasts": [
+            {
+              "moved": 33,
+              "net": 0,
+              "up": 0,
+              "down": 0,
+              "available_net": 0
+            },
+            {
+              "moved": 196,
+              "net": 1,
+              "up": 2,
+              "down": 1,
+              "available_net": 0
+            }
+          ]
+        },
+        {
+          "start": "2026-01-11",
+          "n": 943,
+          "zeros": 45,
+          "units": 247,
+          "eligible_future": 2,
+          "fills": [
+            1,
+            2,
+            1
+          ],
+          "contrasts": [
+            {
+              "moved": 1,
+              "net": 1,
+              "up": 1,
+              "down": 0,
+              "available_net": 0
+            },
+            {
+              "moved": 0,
+              "net": 0,
+              "up": 0,
+              "down": 0,
+              "available_net": 0
+            }
+          ]
+        },
+        {
+          "start": "2026-01-25",
+          "n": 911,
+          "zeros": 48,
+          "units": 70,
+          "eligible_future": 7,
+          "fills": [
+            4,
+            4,
+            4
+          ],
+          "contrasts": [
+            {
+              "moved": 2,
+              "net": 0,
+              "up": 0,
+              "down": 0,
+              "available_net": 0
+            },
+            {
+              "moved": 2,
+              "net": 0,
+              "up": 0,
+              "down": 0,
+              "available_net": 0
+            }
+          ]
+        },
+        {
+          "start": "2026-02-08",
+          "n": 876,
+          "zeros": 38,
+          "units": 55,
+          "eligible_future": 2,
+          "fills": [
+            0,
+            0,
+            0
+          ],
+          "contrasts": [
+            {
+              "moved": 11,
+              "net": 0,
+              "up": 0,
+              "down": 0,
+              "available_net": 0
+            },
+            {
+              "moved": 8,
+              "net": 0,
+              "up": 0,
+              "down": 0,
+              "available_net": 0
+            }
+          ]
+        },
+        {
+          "start": "2026-02-22",
+          "n": 867,
+          "zeros": 63,
+          "units": 95,
+          "eligible_future": 15,
+          "fills": [
+            4,
+            5,
+            5
+          ],
+          "contrasts": [
+            {
+              "moved": 13,
+              "net": 1,
+              "up": 1,
+              "down": 0,
+              "available_net": 0
+            },
+            {
+              "moved": 21,
+              "net": 1,
+              "up": 1,
+              "down": 0,
+              "available_net": 0
+            }
+          ]
+        },
+        {
+          "start": "2026-03-08",
+          "n": 798,
+          "zeros": 183,
+          "units": 234,
+          "eligible_future": 31,
+          "fills": [
+            20,
+            18,
+            19
+          ],
+          "contrasts": [
+            {
+              "moved": 32,
+              "net": -2,
+              "up": 0,
+              "down": 2,
+              "available_net": 0
+            },
+            {
+              "moved": 51,
+              "net": -1,
+              "up": 2,
+              "down": 3,
+              "available_net": 0
+            }
+          ]
+        },
+        {
+          "start": "2026-03-22",
+          "n": 774,
+          "zeros": 203,
+          "units": 197,
+          "eligible_future": 12,
+          "fills": [
+            10,
+            10,
+            7
+          ],
+          "contrasts": [
+            {
+              "moved": 54,
+              "net": 0,
+              "up": 0,
+              "down": 0,
+              "available_net": 0
+            },
+            {
+              "moved": 78,
+              "net": -3,
+              "up": 0,
+              "down": 3,
+              "available_net": -2
+            }
+          ]
+        },
+        {
+          "start": "2026-04-05",
+          "n": 890,
+          "zeros": 245,
+          "units": 375,
+          "eligible_future": 6,
+          "fills": [
+            5,
+            5,
+            5
+          ],
+          "contrasts": [
+            {
+              "moved": 58,
+              "net": 0,
+              "up": 0,
+              "down": 0,
+              "available_net": 0
+            },
+            {
+              "moved": 112,
+              "net": 0,
+              "up": 0,
+              "down": 0,
+              "available_net": 0
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

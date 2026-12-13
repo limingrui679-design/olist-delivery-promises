@@ -102,3 +102,15 @@ Select intermittent products using each year's first 24 weeks. Compare recent fi
 Both periods come from one retailer. Sales proxy demand. Inventory and missed units are simulated. The final order arrives after evaluation and cannot improve fills.
 
 [Compare the results](https://retail-replenishment.limingrui2.chatgpt.site/?replica=0.0) · [Reproduce the check](validation/replication/README.md) · [Aggregate results](validation/replication/results.json)
+
+## Does the sales floor help when zero stock is recorded?
+
+Across 40 stores, the fractional sales floor covered 14 more recorded units at the fixed budget and 14 fewer when orders were capped at observed need. The rounded rule gained two at the fixed budget and tied under the cap.
+
+Track 2,280 intermittent store–item pairs. At each review, compare observed sales with a historical floor applied only at recorded zero stock. Ration identical quantities by need. Check coverage of the next 14 days of gross sales above starting inventory.
+
+Recorded sales can miss unmet demand. These independent order simulations start from observed inventory. They do not estimate actual sales recovered by a policy.
+
+[Explore all 5 comparisons](https://retail-replenishment.limingrui2.chatgpt.site/?test=0.0) · [Run the experiment](validation/extension/README.md) · [Inspect the results](validation/extension/results.json)
+
+Run `python3 product/validation/extension/views.py --check` from the repository root with Python 3.11+ to compare every chart with the checked results. Omit `--check` to rebuild the views.
