@@ -94,11 +94,25 @@ async function exercise() {
 }
 async function audit(b, origin, width) {
   const p = await b.newPage({ viewport: { width, height: 900 }, reducedMotion: "reduce" });
+  p.setDefaultNavigationTimeout(60000);
+  // The retail entry module waits for stock and route data after the DOM is parsed.
+  // Hold one response in the local run so the real startup sequence is exercised.
+  if (!live && width === 1280) {
+    await p.route(
+      "**/weeks.json",
+      async (route) => {
+        await new Promise((resolve) => setTimeout(resolve, 250));
+        await route.continue();
+      },
+      { times: 1 },
+    );
+  }
   const errors = [];
   p.on("pageerror", (e) => errors.push(String(e)));
   const tab = Object.keys(release.tabs)[0];
   await p.goto(origin + "#" + tab, { waitUntil: "domcontentloaded" });
   const summary = p.locator("#decision .decision-card > summary");
+  await summary.waitFor({ state: "visible", timeout: 45000 });
   // Stress the transition between the stacked and inline disclosure.
   // Wider glyphs on Linux can overflow a flex item before the body scrolls.
   if (width === 1280) {
