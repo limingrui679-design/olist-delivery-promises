@@ -9,7 +9,7 @@
     "node": ">=22"
   },
   "scripts": {
-    "test": "node verify-assets.mjs && node test.mjs",
+    "test": "node delivery.cjs && node verify-assets.mjs && node test.mjs",
     "test:browser": "node browser.cjs",
     "verify:live": "node browser.cjs --live",
     "record": "node verify-assets.mjs --record"
