@@ -32,6 +32,9 @@
   display: none;
 }
 .decision-question {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
   font-weight: 610;
 }
 .decision-glyph {
@@ -47,6 +50,8 @@
 }
 .decision-open,
 .decision-close {
+  flex: 0 0 auto;
+  padding-inline-end: 4px;
   margin-left: auto;
   white-space: nowrap;
   display: flex;
@@ -189,7 +194,7 @@
   .decision-open,
   .decision-close {
     margin-left: 40px;
-    flex-basis: 100%;
+    flex-basis: calc(100% - 40px);
     font-size: 13px;
   }
   #decision label:last-child:nth-child(odd) {

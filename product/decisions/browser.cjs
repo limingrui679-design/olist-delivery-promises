@@ -99,6 +99,26 @@ async function audit(b, origin, width) {
   const tab = Object.keys(release.tabs)[0];
   await p.goto(origin + "#" + tab, { waitUntil: "domcontentloaded" });
   const summary = p.locator("#decision .decision-card > summary");
+  // Stress the transition between the stacked and inline disclosure.
+  // Wider glyphs on Linux can overflow a flex item before the body scrolls.
+  if (width === 1280) {
+    const stress = await p.addStyleTag({
+      content: "#decision summary span {letter-spacing:1px;font-weight:750;}",
+    });
+    for (const w of [320, 390, 590, 620, 621, 640, 710, 750, 768, 830, 900, 920, 1024, 1280]) {
+      await p.setViewportSize({ width: w, height: 900 });
+      const ok = await p.evaluate(() => {
+        const action = document.querySelector("#decision .decision-open");
+        return (
+          action.clientWidth > 0 &&
+          action.scrollWidth <= action.clientWidth + 1 &&
+          document.documentElement.scrollWidth <= innerWidth
+        );
+      });
+      assert(ok, "Disclosure exceeds the available width at " + w);
+    }
+    await stress.evaluate((s) => s.remove());
+  }
   await summary.press("Enter");
   const forms = p.locator("#decision form");
   await forms.waitFor();
@@ -134,6 +154,12 @@ async function audit(b, origin, width) {
   await p.goto(bad.href);
   await forms.waitFor();
   assert.equal((await state.getAttribute("href")).includes("__proto__"), false);
+  const legacy = JSON.parse(fs.readFileSync(path.join(root, "evidence.json"), "utf8")).views[0].id;
+  await p.goto(origin + "?study=" + encodeURIComponent(legacy));
+  await p.locator('dialog[open] [data-set="close"]').waitFor();
+  assert.equal(await p.locator(".decision-card").evaluate((el) => el.open), false);
+  await p.keyboard.press("Escape");
+  await p.locator("dialog[open]").waitFor({ state: "hidden" });
   assert.deepEqual(errors, []);
   await p.close();
   console.log(
