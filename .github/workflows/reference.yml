@@ -30,3 +30,7 @@ jobs:
         run: |
           python -m comparisons.state_transfer > "$RUNNER_TEMP/decision-audit.csv"
           diff -u showcase/decision-audit.csv "$RUNNER_TEMP/decision-audit.csv"
+      - name: Refit without each destination and replay both periods
+        run: |
+          python -m unittest tests.test_cold_start
+          python -m comparisons.cold_start

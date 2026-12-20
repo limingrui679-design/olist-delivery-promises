@@ -17,6 +17,10 @@ How much reliability can a marketplace gain if it promises each customer at most
 
 [![Paired bounds for the change in on-time coverage as the maximum per-order quote extension rises, across April–June and July–August.](comparisons/quote-cap.png)](https://limingrui679-design.github.io/olist-delivery-promises/)
 
+## When a state has no local delivery history
+
+Across 27 held-out destinations, the national fallback gained 263 verified on-time orders in July–August. Giving each state equal weight placed the change between −2.23 and −0.51 percentage points. Limiting both shortening and extension to three days moved that range to +0.89 to +2.61 points, while adding time to the average quote. [Check the eight comparisons and small-state sensitivity](comparisons/COLD_START.md).
+
 ## What the cap changes
 
 With a 95th-percentile route quote and a three-day extension ceiling, the average April–June promise **shortened by 1.34 days**. Of 19,643 verified receipts, 221 moved from late to on time and 128 moved the other way. Across all 19,979 comparable orders, the possible change in punctuality ranged from **−0.06 to +1.55 percentage points** once missing receipts were included. The later period produced a different trade-off.
