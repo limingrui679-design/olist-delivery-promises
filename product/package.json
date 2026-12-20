@@ -9,9 +9,9 @@
     "node": ">=22"
   },
   "scripts": {
-    "test": "node delivery.cjs && node verify-assets.mjs && node test.mjs && python3 -B decisions/check.py",
-    "test:browser": "node browser.cjs && node decisions/browser.cjs",
-    "verify:live": "node browser.cjs --live && node decisions/browser.cjs --live",
+    "test": "node delivery.cjs && node verify-assets.mjs && node test.mjs && python3 -B decisions/check.py && python3 -I -B -S promises/check.py && node promises/independent.mjs && python3 -I -B -S promises/edge_cases.py",
+    "test:browser": "node browser.cjs && node decisions/browser.cjs && node promises/browser.cjs",
+    "verify:live": "node browser.cjs --live && node decisions/browser.cjs --live && node promises/browser.cjs --live",
     "record": "node verify-assets.mjs --record"
   }
 }

@@ -1,3 +1,4 @@
+import { delivery } from "./promises.js";
 import { measurements } from "./decision-data.js";
 
 const signed = (n, d = 0) => (n > 0 ? "+" : n < 0 ? "−" : "") + Math.abs(n).toFixed(d);
@@ -13,7 +14,7 @@ const source =
   "https://github.com/limingrui679-design/retail-replenishment-lab/tree/ff6e09ba37bd3746878cb120c1be7cc7fffe9a2d/tools/store_quotas";
 const number = (n) => n.toLocaleString("en-US");
 const { dates, caps, values, picks } = measurements;
-const study = {
+const stock = {
   name: "orders",
   tab: "buy",
   tabs: ["buy", "book"],
@@ -129,7 +130,7 @@ const study = {
   },
 };
 
-function populate(box, card) {
+function populate(box, card, study) {
   const q = new URLSearchParams(location.search);
   const linked = q.get("view") === study.name;
   const form = node("form", { "aria-label": study.title });
@@ -158,7 +159,7 @@ function populate(box, card) {
   const files = node(
     "a",
     {
-      href: source,
+      href: study.source || source,
       target: "_blank",
       rel: "noopener",
       "aria-label": "Study files on GitHub in a new tab",
@@ -168,6 +169,19 @@ function populate(box, card) {
   links.append(download, link, files);
   text.append(headline, note);
   result.append(text, links);
+  if (study.attribution) {
+    const credit = node("small");
+    credit.append(
+      "Olist · adapted data under ",
+      node(
+        "a",
+        { href: "https://creativecommons.org/licenses/by-nc-sa/4.0/", rel: "license" },
+        "CC BY-NC-SA 4.0",
+      ),
+      ".",
+    );
+    result.append(credit);
+  }
   const fields = {};
   const values = () => Object.fromEntries(new FormData(form));
   for (const [key, label, choices, initial] of study.fields) {
@@ -253,7 +267,9 @@ function populate(box, card) {
   draw();
   if (linked) card.open = true;
 }
+const savedCards = new Map();
 export function showDecision(tab) {
+  const study = tab === delivery.tab ? delivery : stock;
   const host = document.getElementById("decision");
   const related = document.getElementById("follow-up");
   if (!host || !related) return;
@@ -262,7 +278,12 @@ export function showDecision(tab) {
   const position = active ? document.getElementById("work") : host;
   if (related.previousElementSibling !== position) position.after(related);
   host.hidden = !active;
-  if (!active || host.childElementCount) return;
+  if (!active) return;
+  const stored = savedCards.get(study.name);
+  if (stored) {
+    if (host.firstElementChild !== stored) host.replaceChildren(stored);
+    return;
+  }
   const card = node("details", { class: "decision-card" });
   const summary = node("summary");
   const glyph = node("span", { class: "decision-glyph", "aria-hidden": "true" });
@@ -278,6 +299,7 @@ export function showDecision(tab) {
   );
   const box = node("div", { class: "decision-body" });
   card.append(summary, box);
-  host.append(card);
-  populate(box, card);
+  host.replaceChildren(card);
+  savedCards.set(study.name, card);
+  populate(box, card, study);
 }

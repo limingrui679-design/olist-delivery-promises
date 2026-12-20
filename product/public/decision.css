@@ -410,3 +410,35 @@
     grid-template-columns: 6.1em 1fr 5em;
   }
 }
+
+#decision form,
+#decision label,
+#decision select {
+  min-width: 0;
+}
+#decision select {
+  text-overflow: ellipsis;
+}
+#decision .decision-scroller th:first-child,
+#decision .decision-scroller td:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+}
+#decision .decision-scroller th:first-child {
+  z-index: 2;
+}
+@media (max-width: 365px) {
+  #decision label {
+    display: flex;
+    align-items: stretch;
+  }
+  #decision .decision-card > summary {
+    flex-wrap: wrap;
+    column-gap: 10px;
+    row-gap: 0;
+  }
+  #decision .decision-card > summary .decision-question {
+    flex: 1 1 70%;
+  }
+}

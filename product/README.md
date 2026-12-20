@@ -6,6 +6,31 @@ Choose a delivery allowance before revealing the receipts. Inspect which orders 
 
 [![Delivery promises · desktop screenshot](screens/desktop.png)](https://retail-replenishment.limingrui2.chatgpt.site/#deliver)
 
+## Can a promise stay within its time budget?
+
+[Try a one-day budget in July–August](https://retail-replenishment.limingrui2.chatgpt.site/?view=allowance#deliver) · [Compare a half-day increment in April–June](https://retail-replenishment.limingrui2.chatgpt.site/?view=allowance&budget=3&period=0&weight=states&reference=35#deliver) · [Review the source data](https://github.com/limingrui679-design/olist-delivery-promises/tree/666ede7590165255749c2a21f35a2872b8831d2b/data)
+
+A delivery rule that added 0.950 days per order in January–February 2018 added 1.759 days in July–August. A checkout limit held the latter figure to 0.888 days. It also reduced the number of verified deliveries reclassified as on time from 208 to 130. Delivery dates stay fixed throughout.
+
+| Evaluation | Orders | Average extra days, early rule | With checkout limit | Verified gains, early rule | With checkout limit |
+|---|---:|---:|---:|---:|---:|
+| Apr–Jun | 19,979 | 1.374 | 0.705 | 154 | 96 |
+| Jul–Aug | 12,804 | 1.759 | 0.888 | 208 | 130 |
+
+**Choose before scoring.** Fit the 95th percentile of transit days separately for each held-out destination using receipts from the other 26 destinations. Each fit uses purchases since January 2017 at least 60 days old with a nonnegative delivery duration and receipt date before the fit. Start with a January 1 fit. Evaluate 36 extension and shortening limits on 13,997 January–February checkouts. The April 1 decision uses dates recorded before then, excluding March purchases from selection and ignoring final status. One February purchase has both a March receipt date and a final cancellation. It enters calibration by that recorded date. This cutoff approximates what could be known from a final archive.
+
+For each of seven average time budgets, prefer the best lower endpoint across both order and equal-state weighting. Specifically, maximise the smaller of those two endpoints subject to the budget on mean net added days. Break ties by total absolute movement, then smaller extension and tightening limits. Optimising the order endpoint alone selected the same seven rules. Both chose extensions only, with no shortening. Refit the transit percentiles on April 1 and keep them fixed through August. Changing the reference limits in the panel only changes the comparison row.
+
+**Control at checkout.** After observing the budget drift, we tested a per-state rule on the same sample. With budget *b*, the *i*th order since April can extend by at most floor(*ib*) − floor((*i* − 1)*b*) days. The allowances telescope, so total extensions for any prefix are at most floor(*ib*). Unused days expire. Carry the counter across July.
+
+**Bound the missing information.** The data give dates without times. Within each destination and day, count the orders eligible for an extra half-step rounded up. For *n* checkouts, *h* larger allowances and *m* orders that would benefit from that extra day, the number benefiting ranges from max(0, *m* + *h* − *n*) to min(*m*, *h*). Apply this separately to extra time and to the change in on-time status. The two endpoints need not occur in the same ordering. At evaluation an unverified delivery can gain only under a longer quote and lose only under a shorter one. The displayed intervals cover these scenarios. Averaging states gives each destination the same weight in the on-time measure. Time budgets always use orders.
+
+Data and adapted results © Olist, [Brazilian E-Commerce Public Dataset, version 2](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The public panel contains state-level aggregates.
+
+**View rows** opens the comparison table. **Export CSV** downloads these values. **Share view** opens a link with the current choices. Day and gain columns in the export are totals for each state. Divide by that state’s order count for averages. From `product/`, `python3 -I -B -S promises/check.py` regenerates the data in memory. `node promises/independent.mjs` repeats the calculation independently. `npm test` also runs the [boundary tests](promises/edge_cases.py). Use Python 3.11+ and Node 22.
+
+[![Comparison with the starting settings](screens/promises.png)](https://retail-replenishment.limingrui2.chatgpt.site/?view=allowance#deliver)
+
 ## How far should a store revise its order?
 
 [Hold quantities fixed](https://retail-replenishment.limingrui2.chatgpt.site/?view=orders&mode=fixed&cap=8&end=10#buy) · [Use a purchase ceiling](https://retail-replenishment.limingrui2.chatgpt.site/?view=orders#buy) · [Use earlier gains](https://retail-replenishment.limingrui2.chatgpt.site/?view=orders&mode=capped&cap=9&end=10#buy)
