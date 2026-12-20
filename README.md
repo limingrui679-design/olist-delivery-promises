@@ -4,6 +4,8 @@
 
 Choose a delivery allowance before revealing the receipts. Inspect which orders switch from late to on time.
 
+[Open the companion purchase study](https://retail-replenishment.limingrui2.chatgpt.site/?view=orders#buy). Compare the effect of changing one item or the entire order. The 40-store stock data are separate from the Olist delivery records.
+
 <details>
 <summary>Preview on desktop and mobile</summary>
 

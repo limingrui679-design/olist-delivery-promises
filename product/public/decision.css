@@ -1,0 +1,407 @@
+#decision {
+  background: var(--pale);
+  color: var(--ink);
+  font:
+    normal 15px/1.45 system-ui,
+    sans-serif;
+}
+#decision .decision-card {
+  max-width: var(--max);
+  padding: 0 clamp(16px, 4vw, 46px);
+  margin: 0 auto;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+#decision summary {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  cursor: pointer;
+  list-style: none;
+  min-height: 54px;
+  padding: 8px 0;
+  color: inherit;
+  font: inherit;
+}
+#decision summary::-webkit-details-marker {
+  display: none;
+}
+#decision summary::after {
+  display: none;
+}
+.decision-question {
+  font-weight: 610;
+}
+.decision-glyph {
+  display: flex;
+  width: 40px;
+  color: var(--accent);
+  flex: none;
+}
+.decision-glyph svg {
+  display: block;
+  width: 100%;
+  height: 24px;
+}
+.decision-open,
+.decision-close {
+  margin-left: auto;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--accent);
+  font-weight: 680;
+  font-size: 14px;
+}
+.decision-open::after,
+.decision-close::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-right: 2px solid;
+  border-bottom: 2px solid;
+  transform: translateY(-2px) rotate(45deg);
+}
+.decision-close::after {
+  transform: translateY(2px) rotate(225deg);
+}
+.decision-card[open] .decision-open,
+.decision-card:not([open]) .decision-close {
+  display: none;
+}
+#decision summary:hover .decision-question,
+#decision summary:focus-visible .decision-question {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+#decision :is(summary, a, select):focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+.decision-body {
+  display: grid;
+  gap: 14px clamp(18px, 3vw, 40px);
+  padding: 18px 0 12px;
+  border-top: 1px solid color-mix(in srgb, var(--ink) 19%, transparent);
+  font-size: 14px;
+}
+#decision form {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  margin: 0;
+}
+#decision label {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  font:
+    600 13px/1.4 system-ui,
+    sans-serif;
+  gap: 5px;
+  color: var(--ink);
+  letter-spacing: 0;
+  text-transform: none;
+}
+#decision select {
+  min-height: 42px;
+  width: 100%;
+  margin: 0;
+  font-size: 15px;
+  background-color: var(--paper);
+  color: var(--ink);
+}
+#decision .decision-body > * {
+  min-width: 0;
+}
+.decision-result strong,
+.decision-plot strong {
+  display: block;
+  font-size: 16px;
+  line-height: 1.3;
+}
+#decision .decision-result p {
+  margin: 8px 0 10px;
+  font: inherit;
+  color: inherit;
+}
+.decision-bars {
+  display: grid;
+  gap: 10px;
+  margin: 14px 0;
+}
+.decision-row b {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.decision-track {
+  height: 12px;
+  background: color-mix(in srgb, var(--ink) 10%, transparent);
+}
+.decision-track i {
+  height: 100%;
+  display: block;
+  background: var(--accent);
+}
+#decision small {
+  font: inherit;
+  font-size: 13px;
+  color: inherit;
+  display: block;
+}
+#decision a {
+  color: var(--accent);
+  font-weight: 670;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.decision-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+}
+.decision-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+}
+
+@media (max-width: 620px) {
+  #decision summary {
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    font-size: 14px;
+    padding: 10px 0;
+  }
+  .decision-question {
+    flex: 1;
+    line-height: 1.36;
+  }
+  .decision-glyph {
+    width: 30px;
+    align-self: flex-start;
+  }
+  .decision-open,
+  .decision-close {
+    margin-left: 40px;
+    flex-basis: 100%;
+    font-size: 13px;
+  }
+  #decision label:last-child:nth-child(odd) {
+    grid-column: 1/-1;
+  }
+  #decision select {
+    font-size: 16px;
+    padding-left: 8px;
+  }
+  .decision-links a {
+    min-height: 36px;
+  }
+}
+@media (max-width: 425px) {
+  #decision form {
+    grid-template-columns: 1fr;
+  }
+  #decision label {
+    display: grid;
+    grid-template-columns: minmax(80px, 0.75fr) minmax(159px, 1.25fr);
+    align-items: center;
+  }
+}
+@media (forced-colors: active) {
+  .decision-track i {
+    outline: 2px solid CanvasText;
+  }
+}
+#decision .decision-track {
+  position: relative;
+}
+#decision .decision-track.split::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  height: 150%;
+  top: -25%;
+  width: 1px;
+  background: var(--muted);
+}
+#decision .decision-track.split i {
+  position: absolute;
+  left: 50%;
+  top: 0;
+}
+#decision .decision-track.split .loss {
+  left: auto;
+  right: 50%;
+  background: #99431d;
+}
+#decision .decision-row {
+  display: grid;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  line-height: 1.3;
+  grid-template-columns: 6.6em minmax(42px, 1fr) 5em;
+}
+#decision [hidden] {
+  display: none;
+}
+#decision .decision-result p,
+#decision .decision-plot small {
+  line-height: 1.48;
+}
+#decision form {
+  grid-template-columns: 1fr;
+}
+#decision .decision-links {
+  margin-top: 6px;
+}
+#decision summary .decision-question {
+  font-size: 16px;
+}
+#decision .decision-body {
+  align-items: start;
+  grid-template-columns: minmax(190px, 0.75fr) minmax(290px, 1.25fr) minmax(240px, 1.1fr);
+}
+#decision .decision-trace {
+  display: flex;
+  height: 60px;
+  align-items: center;
+  gap: 2px;
+  position: relative;
+  margin-top: 9px;
+  background: linear-gradient(transparent 29.5px, var(--muted) 29.5px 30.5px, transparent 30.5px);
+}
+#decision .decision-trace i {
+  flex: 1;
+  max-width: 27px;
+  background: var(--accent);
+  transform: translateY(-50%);
+}
+#decision .decision-trace i.loss {
+  background: #99431d;
+  transform: translateY(50%);
+}
+#decision .decision-trace .active::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  background: var(--ink);
+  outline: 2px solid var(--pale);
+  border-radius: 100%;
+  transform: translate(-50%, 50%);
+}
+#decision .decision-trace .loss.active::after {
+  top: 0;
+  bottom: auto;
+  transform: translate(-50%, -50%);
+}
+#decision .decision-table {
+  grid-column: 1/-1;
+  padding: 0;
+  border: 0;
+  margin: 0;
+  background: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+#decision .decision-table summary {
+  min-height: 36px;
+  padding: 0;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 660;
+  color: var(--accent);
+  width: fit-content;
+}
+#decision .decision-table summary::before {
+  content: "+";
+  font-size: 20px;
+  display: block;
+}
+#decision .decision-table[open] summary::before {
+  content: "−";
+}
+#decision .decision-scroller {
+  background: var(--paper);
+  color: var(--ink);
+  overflow: auto;
+  max-height: 245px;
+  margin-top: 4px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+#decision .decision-scroller:focus-visible {
+  outline: 3px solid var(--accent);
+}
+#decision table {
+  font:
+    13px/1.4 system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  min-width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+#decision th,
+#decision td {
+  padding: 8px 10px;
+  background: var(--paper);
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  text-transform: none;
+  white-space: nowrap;
+  text-align: right;
+  color: var(--ink);
+}
+#decision th {
+  text-align: right;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--ink);
+  color: white;
+}
+#decision tbody tr:hover td {
+  background: var(--pale);
+}
+
+#decision .decision-scroller th:first-child,
+#decision .decision-scroller td:first-child {
+  text-align: left;
+}
+#decision .decision-trace i.tie {
+  background: var(--muted);
+}
+@media (max-width: 900px) {
+  #decision .decision-body {
+    grid-template-columns: 1fr 1fr;
+  }
+  #decision form {
+    grid-template-columns: 1fr 1fr;
+    grid-column: 1/-1;
+    align-items: end;
+  }
+}
+@media (max-width: 620px) {
+  #decision .decision-body {
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: 12px;
+  }
+}
+@media (max-width: 425px) {
+  #decision form {
+    grid-template-columns: 1fr;
+  }
+  #decision .decision-row {
+    grid-template-columns: 6.1em 1fr 5em;
+  }
+}
